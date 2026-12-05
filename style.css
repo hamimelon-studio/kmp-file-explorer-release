@@ -25,6 +25,7 @@ img { max-width: 100%; height: auto; }
 .topbar .inner { max-width: var(--max); margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap;
   align-items: center; justify-content: space-between; gap: 6px 20px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; }
+.brand .logo { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; }
 .brand .dot { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); display: inline-grid; place-items: center;
   color: var(--accent-ink); font-size: 15px; }
 .nav { display: flex; flex-wrap: wrap; gap: 2px 4px; }
