@@ -34,8 +34,10 @@
 
 ## 🧪 Join the Android beta
 
+Melon Realm for Android is in early access on Google Play. Step-by-step help: **[hamimelon-studio.github.io/kmp-file-explorer-release/beta.html](https://hamimelon-studio.github.io/kmp-file-explorer-release/beta.html)**
+
 1. Join the tester group: [groups.google.com/g/melon-studio-manager-users](https://groups.google.com/g/melon-studio-manager-users)
-2. Opt in with the same Google account: [play.google.com/apps/testing/com.melonapp.fileexplorer](https://play.google.com/apps/testing/com.melonapp.fileexplorer)
+2. Tap **Become a tester** with the same Google account: [play.google.com/apps/testing/com.melonapp.fileexplorer](https://play.google.com/apps/testing/com.melonapp.fileexplorer)
 3. Install Melon Realm from Google Play.
 
 ## 📚 Documentation
@@ -43,6 +45,7 @@
 | Page | Link |
 |---|---|
 | Home | https://hamimelon-studio.github.io/kmp-file-explorer-release/ |
+| Android beta | https://hamimelon-studio.github.io/kmp-file-explorer-release/beta.html |
 | User guide | https://hamimelon-studio.github.io/kmp-file-explorer-release/guide.html |
 | Support and FAQ | https://hamimelon-studio.github.io/kmp-file-explorer-release/support.html |
 | Privacy policy | https://hamimelon-studio.github.io/kmp-file-explorer-release/privacy.html |

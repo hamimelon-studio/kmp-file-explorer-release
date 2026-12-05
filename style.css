@@ -137,3 +137,20 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; 
   h1 { font-size: 26px; }
   .nav a { padding: 6px 7px; font-size: 14px; }
 }
+
+/* Early-access banner, badge and step cards (Android beta page) */
+.banner { background: var(--accent-soft); border-bottom: 1px solid var(--line); font-size: 14px; }
+.banner .inner { max-width: var(--max); margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.banner a { font-weight: 650; }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  font-size: 13px; font-weight: 700; letter-spacing: .02em; margin-bottom: 4px; }
+.hero-video { justify-self: center; width: 100%; max-width: 280px; }
+.stepcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 18px 0; counter-reset: none; }
+.stepcard { position: relative; padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 6px; }
+.stepcard .num { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800;
+  font-size: 18px; display: grid; place-items: center; }
+.stepcard h3 { margin: 8px 0 0; font-size: 18px; }
+.stepcard p { margin: 0 0 8px; color: var(--muted); font-size: 15px; flex: 1; }
+.stepcard .btn { align-self: flex-start; }
+.steps a, li > a, p > a { overflow-wrap: anywhere; }
+@media (max-width: 860px) { .hero-video { max-width: 220px; } }
