@@ -154,3 +154,23 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; 
 .stepcard .btn { align-self: flex-start; }
 .steps a, li > a, p > a { overflow-wrap: anywhere; }
 @media (max-width: 860px) { .hero-video { max-width: 220px; } }
+.stepcard .url { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.stepcard .url:hover { color: var(--accent); }
+.nav a.hot { color: var(--accent); font-weight: 650; box-shadow: inset 0 0 0 1px var(--accent); }
+.nav a.hot::before { content: "🧪 "; }
+/* Phone-screen illustrations in the beta step cards */
+.mock { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface-2); margin: 6px 0 4px; position: relative; }
+.mock .m-url { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--muted); background: var(--surface);
+  border-bottom: 1px solid var(--line); padding: 7px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mock .m-url::before { content: "🔒 "; }
+.mock .m-body { padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-height: 132px; }
+.mock .m-title { font-weight: 700; font-size: 14px; }
+.mock .m-sub { font-size: 12px; color: var(--muted); }
+.mock .m-line { height: 8px; width: 90%; border-radius: 4px; background: var(--line); }
+.mock .m-line.short { width: 60%; }
+.mock .m-app { display: flex; gap: 10px; align-items: center; }
+.mock .m-app img { border-radius: 10px; }
+.mock .m-btn { margin-top: 6px; padding: 7px 16px; border-radius: 999px; background: #1a73e8; color: #fff; font-size: 13px; font-weight: 600;
+  box-shadow: 0 0 0 4px color-mix(in srgb, #f5b942 70%, transparent); }
+.mock .m-btn.wide { align-self: stretch; text-align: center; background: #01875f; }
+.mock .m-tap { position: absolute; right: 18px; bottom: 6px; font-size: 26px; }
