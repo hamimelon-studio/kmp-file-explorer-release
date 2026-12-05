@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Tell the Melon Realm developer about a bug, an idea or your NAS. Goes to the same place as feedback from the app.">
+<title>Send feedback — Melon Realm</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="style.css?v=20261206">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="theme.js?v=20261206" defer></script>
+<script src="community.js?v=20261206" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner"><a class="brand" href="index.html"><img class="logo" src="assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="beta.html" class="hot">Android beta</a><a href="guide.html">Guide</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
+<div class="banner"><div class="inner"><span>🧪 Melon Realm for Android is in early access on Google Play.</span> <a href="beta.html">Join the beta in 3 steps →</a></div></div><main>
+<div class="doc single"><article><h1>Send feedback</h1>
+<p class="lead">Bugs, ideas, what works with your NAS, or just how it's going. It reaches the developer directly, the same as feedback sent from the app.</p>
+<form class="form" id="form" data-feedback novalidate>
+<div><label>What is it about?</label><div class="chips"><label class="chip"><input type="radio" name="category" value="bug"> Bug</label><label class="chip"><input type="radio" name="category" value="idea" checked> Idea</label><label class="chip"><input type="radio" name="category" value="nas_cloud"> NAS / Cloud</label></div></div>
+<div><label id="rate-l">How do you like Melon so far? <span class="help">(optional)</span></label><div class="stars" role="group" aria-labelledby="rate-l"><button type="button" aria-label="1 star" aria-pressed="false">★</button><button type="button" aria-label="2 stars" aria-pressed="false">★</button><button type="button" aria-label="3 stars" aria-pressed="false">★</button><button type="button" aria-label="4 stars" aria-pressed="false">★</button><button type="button" aria-label="5 stars" aria-pressed="false">★</button></div></div>
+<div><label for="fb-msg">Your message</label><textarea id="fb-msg" name="message" maxlength="5000" required placeholder="What happened, what you expected, or what you would like…"></textarea><div class="count"></div></div>
+<div><label for="fb-dev">Which device do you use Melon on? <span class="help">(optional, e.g. Pixel 8, iPad Air, Synology DS224+)</span></label><input type="text" id="fb-dev" name="device" maxlength="80"></div>
+<div><label for="fb-contact">Your email, if you'd like a reply <span class="help">(optional)</span></label><input type="email" id="fb-contact" name="contact" maxlength="200" autocomplete="email"></div>
+<div class="hp" aria-hidden="true"><label for="fb-web">Website</label><input type="text" id="fb-web" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="note">Please don't include passwords. We use what you send only to answer you and improve Melon; see the <a href="privacy.html#feedback">privacy policy</a>.</p>
+<button class="btn" type="submit">Send feedback</button>
+</form>
+<div class="fb-status" role="status"></div>
+<div class="fb-done card" hidden tabindex="-1" style="padding:18px 20px">
+<h2 style="border:0;margin-top:0;padding-top:0">Thank you, it's on its way.</h2>
+<p>We read everything. If you left an email, we'll reply there.</p>
+<div class="review"><p><b>Enjoying Melon?</b> A short review on the store helps other people find it, and keeps a one-person studio going.</p><div class="buttons"><a class="btn" data-review="apple" href="#" rel="noopener">Review on the App Store</a><a class="btn" data-review="google" href="#" rel="noopener">Review on Google Play</a></div></div>
+<p class="note"><a href="feedback.html">Send another</a> · <a href="coming.html">Vote on what's coming</a></p></div>
+<h2 id="other">Other ways to reach us</h2>
+<ul><li>In the app: <b>⋮</b> › <b>Feedback &amp; News</b>.</li><li>Email: <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a></li><li>In public: the <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">community</a>.</li></ul>
+</article></div>
+</main>
+<footer>Published by Hami Melon (HamiMelon Studio) · <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a>
+<div class="links"><a href="beta.html">Android beta</a> · <a href="guide.html">Guide</a> · <a href="coming.html">What's coming</a> · <a href="feedback.html">Feedback</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">Community</a></div></footer>
+</body>
+</html>
