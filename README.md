@@ -1,4 +1,6 @@
-# 🍉 Melon Realm: NAS Photo Backup
+<img src="assets/icon-256.png" width="96" height="96" alt="Melon Realm icon" align="right">
+
+# Melon Realm: NAS Photo Backup
 
 **Every photo and video, backed up straight to your own NAS.** No cloud, no account, no storage plan. Plus your NAS in your pocket, your photos on a map and a timeline, sharing by link or QR, and a real file manager. Android and iOS, published by Hami Melon.
 
