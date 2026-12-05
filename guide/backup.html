@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Set up automatic backup once; new photos and videos go to your own NAS on your home Wi-Fi.">
+<title>Back up your photos to your NAS — Melon Realm</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../style.css?v=20261206">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../theme.js?v=20261206" defer></script>
+<script src="../guide-search.js?v=20261206" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner"><a class="brand" href="../index.html"><img class="logo" src="../assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="../index.html">Home</a><a href="../beta.html" class="hot">Android beta</a><a href="../guide.html" aria-current="page">Guide</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
+<div class="banner"><div class="inner"><span>🧪 Melon Realm for Android is in early access on Google Play.</span> <a href="../beta.html">Join the beta in 3 steps →</a></div></div><main>
+<div class="doc"><nav class="card toc" aria-label="Guide"><div class="gsearch" role="search"><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gres0"><span class="hint">/</span><div class="gresults" id="gres0" role="listbox"></div></div><details class="toc-list" open><summary>Guide contents</summary><ol><li><a href="../guide.html">Guide home</a></li></ol><div class="grp">Start here</div><ol><li><a href="../guide/getting-started.html">Getting started</a></li><li><a href="../guide/backup.html" aria-current="page">Back up your photos to your NAS</a><ol class="sub"><li><a href="#what">How it works</a></li><li><a href="#setup">Set it up</a></li><li><a href="#quality">Originals or compatible copies</a></li><li><a href="#when">When backup runs</a></li><li><a href="#status">The status card</a></li><li><a href="#change">Change or pause the backup</a></li><li><a href="#android">On Android</a></li><li><a href="#ios">On iPhone and iPad</a></li><li><a href="#big-videos">Large videos</a></li><li><a href="#faq">Questions</a></li></ol></li><li><a href="../guide/nas.html">Your NAS</a></li></ol><div class="grp">Everyday use</div><ol><li><a href="../guide/files.html">Files and folders</a></li><li><a href="../guide/photos-videos.html">Photos & Videos</a></li><li><a href="../guide/media-library.html">Media Library</a></li><li><a href="../guide/viewers.html">Viewers and editors</a></li><li><a href="../guide/sharing.html">Share and send files</a></li></ol><div class="grp">Make it yours</div><ol><li><a href="../guide/security.html">Privacy and security</a></li><li><a href="../guide/settings.html">Settings reference</a></li><li><a href="../guide/plans.html">Plans and your Realm</a></li></ol><div class="grp">Help</div><ol><li><a href="../guide/troubleshooting.html">Troubleshooting</a></li></ol><div class="grp">Talk to us</div><ol><li><a href="../coming.html">What's coming</a></li><li><a href="../feedback.html">Send feedback</a></li></ol></details></nav><article><h1 data-k="backup auto photos videos nas">Back up your photos to your NAS</h1>
+<p class="lead">Set up automatic backup once; new photos and videos go to your own NAS on your home Wi-Fi.</p>
+<h2 id="what" data-k="how it works overview">How it works</h2>
+<p>Melon copies every new photo and video from your phone straight to a folder on your NAS, over your own network. There is no cloud and no account in between. Once it's set up, it carries on by itself.</p>
+<div class="callout"><b>Melon never deletes or overwrites anything on your NAS</b>, and never uploads the same photo twice, even after a reinstall or on a new phone.</div>
+
+<h2 id="setup" data-k="setup wizard start configure">Set it up</h2>
+<p>Open <b>Photo Backup</b> (in the ⋮ menu, or the Backup card on the home screen) and tap <b>Back up to my NAS</b>. Melon asks five short questions, then shows everything on one page before it starts.</p>
+<figure><img src="../assets/screens/02-setup.jpg" alt="The backup setup, choosing how photos are organised" width="300" height="533" loading="lazy"><figcaption>Choosing how your photos are organised, with a live preview</figcaption></figure>
+<ol class="steps">
+<li><strong>Which NAS?</strong>Pick a saved NAS, or tap <b>Add a NAS</b> (see <a href="nas.html#add-nas">Add a NAS</a>).</li>
+<li><strong>Backup folder</strong>Browse to any folder on the NAS, at any depth, or make a new one. The shared folder itself can't hold the backup: pick or make a folder inside it.</li>
+<li><strong>How should it be organised?</strong><b>A folder for each phone folder</b> (Camera, Screenshots, Downloads… stay apart) or <b>All in one folder</b>, then how to split by date (Year / Month and similar). The strip at the top shows where a real photo of yours will land, for example <span class="path">Camera › 2025 › 2025-08 › IMG_0101.jpg</span>.</li>
+<li><strong>What to back up?</strong>Choose the phone folders (albums on iPhone) and the quality: <b>Originals</b> or <b>Compatible copies</b>. See <a href="#quality">Originals or compatible copies</a>.</li>
+<li><strong>When should it run?</strong><b>Only at home</b> or <b>At home, or away on Wi-Fi</b>; optionally <b>only while charging</b> and <b>pause on low battery</b>. See <a href="#when">When backup runs</a>.</li>
+<li><strong>Looks good?</strong>Check the summary, tap any line to change it, then tap <b>Start backup</b>.</li>
+</ol>
+<p>If the folder already holds photos from an earlier backup, Melon asks whether to back up everything again into the new folder or only new photos.</p>
+
+<h2 id="quality" data-k="heic raw jpeg lossless original compatible location gps exif">Originals or compatible copies</h2>
+<div class="table"><table>
+<tr><th>Quality</th><th>What you get</th></tr>
+<tr><td><b>Originals</b> (recommended)</td><td>Every file copied byte for byte: full quality, location and camera details kept.</td></tr>
+<tr><td><b>Compatible copies</b></td><td>HEIC and RAW photos are re-saved as JPEG so older devices and TVs can open them. Some detail, and maybe the location, is lost. Other files are copied as they are.</td></tr>
+</table></div>
+
+<h2 id="when" data-k="wifi mobile data charging battery schedule home away remote">When backup runs</h2>
+<ul>
+<li><b>Only at home</b> (default): on Wi-Fi, when your NAS answers on your home network.</li>
+<li><b>At home, or away on Wi-Fi</b>: also through your NAS's remote address (a VPN or tunnel you added to the NAS connection).</li>
+<li><b>Never over mobile data.</b></li>
+<li><b>Only while charging</b> and <b>Pause on low battery</b> (default threshold 20%) are optional. A pause shows on the status card and ends by itself.</li>
+</ul>
+<p>Photos go before big videos within a run, so a long video doesn't hold up today's pictures.</p>
+
+<h2 id="status" data-k="status card progress how many last backed up notification">The status card</h2>
+<figure><img src="../assets/screens/01-backup.jpg" alt="The backup status card during a backup" width="300" height="533" loading="lazy"><figcaption>What Melon is doing, and how many photos are safe</figcaption></figure>
+<p>The card says what Melon is doing, for example "Last backed up 12 min ago · 3,412 photos on your NAS". While it sends, it shows the current file with its progress, and the time left for a big video. Tap <b>Browse my backup</b> to open the backup folder on the NAS.</p>
+<p>Melon only notifies you about problems, such as a NAS it can't reach for a long time. A file that fails is retried; a dropped connection doesn't count as a failed try.</p>
+
+<h2 id="change" data-k="edit settings change folder nas pause stop turn off">Change or pause the backup</h2>
+<p>Open <b>Photo Backup</b> to see the summary. Tap any line to change just that setting; each change saves on its own. You can pause and resume at any time, and turn backup off without losing what's already on the NAS.</p>
+
+<h2 id="android" data-k="background unlock always back up locked doze">On Android <span class="platforms"><span>Android</span></span></h2>
+<ul>
+<li>New photos are noticed as soon as they're taken; photos taken while the phone is locked go up within about a minute of unlocking, even with Melon closed.</li>
+<li><b>Always back up</b> (optional) keeps a quiet notification so backups carry on while the phone stays locked.</li>
+<li>Melon asks you to set its battery use to <b>Unrestricted</b> while backup is on. Some phones stop background apps otherwise.</li>
+</ul>
+
+<h2 id="ios" data-k="iphone ipad background shortcuts back up now ios 26">On iPhone and iPad <span class="platforms"><span>iPhone &amp; iPad</span></span></h2>
+<ul>
+<li>iOS decides when apps may run in the background. Melon backs up in the windows iOS gives it, and checks for new photos in its scheduled windows.</li>
+<li>Opening Melon lets it catch up straight away. <b>Back up now</b> starts a run at once.</li>
+<li>Melon adds a <b>Shortcuts</b> action, so you can run a backup from an automation, for example when you arrive home.</li>
+<li>Melon reads your Camera Roll and Videos albums with their real file names.</li>
+</ul>
+
+<h2 id="big-videos" data-k="large video 2gb 4k resume smb webdav">Large videos</h2>
+<p>Videos of any size are streamed, so even files over 2 GB back up without filling your phone's memory. For lots of large videos, prefer <b>SMB</b>: an interrupted SMB upload resumes where it stopped, while WebDAV starts that file again.</p>
+
+<h2 id="faq" data-k="questions">Questions</h2>
+<details><summary>Does Melon delete photos from my phone after the backup?</summary><p>No. Your phone keeps its photos. Melon only adds copies on the NAS.</p></details>
+<details><summary>Can I back up to two NAS?</summary><p>One backup destination at a time. You can change it in Photo Backup; Melon asks what to do about photos already backed up.</p></details>
+<details><summary>Can I open the backup from a computer?</summary><p>Yes. It's a plain folder tree on your NAS, readable by any computer, TV or photo app.</p></details>
+<p>More answers: <a href="troubleshooting.html#backup">Troubleshooting › Backup</a>.</p>
+<div class="pagefoot"><p><b>Missing something, or not working as described?</b><br><span class="note">Tell us, it goes straight to the developer.</span></p><div class="links"><a class="btn ghost" href="../feedback.html?topic=Back%20up%20your%20photos%20to%20your%20NAS#form">Send feedback</a><a class="btn ghost" href="../coming.html">What's coming</a></div></div><nav class="pager" aria-label="More of the guide"><a href="getting-started.html"><span class="dir">← Previous</span>Getting started</a><a class="next" href="nas.html"><span class="dir">Next →</span>Your NAS</a></nav></article></div>
+</main>
+<footer>Published by Hami Melon (HamiMelon Studio) · <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a>
+<div class="links"><a href="../beta.html">Android beta</a> · <a href="../guide.html">Guide</a> · <a href="../coming.html">What's coming</a> · <a href="../feedback.html">Feedback</a> · <a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">Community</a></div></footer>
+</body>
+</html>

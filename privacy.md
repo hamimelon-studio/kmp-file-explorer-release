@@ -1,6 +1,6 @@
 # Privacy Policy — Melon Realm
 
-**Effective date:** 21 November 2026
+**Effective date:** 6 December 2026
 **Publisher:** Hami Melon
 **Contact:** bhw8412@gmail.com
 
@@ -25,11 +25,13 @@ Melon Realm ("Melon"; listed as "Melon Realm: NAS Photo Backup") is a photo back
 
 ## Information we receive
 
-**Feedback (only when you send it).** When you submit feedback in Settings → Feedback & News we receive: your message, its category, your star rating, the email or other contact details you choose to type (optional, used only to reply to you), the app version, device model, operating-system version, platform and the time sent. We use it to answer you and to fix problems. It is stored in Google Cloud Firestore, which Google operates on our behalf.
+**Feedback (only when you send it).** When you submit feedback in Settings → Feedback & News we receive: your message, its category, your star rating, the email or other contact details you choose to type (optional, used only to reply to you), the app version, device model, operating-system version, platform and the time sent. We use it to answer you and to fix problems. It is stored in Google Cloud Firestore, which Google operates on our behalf. On this website's feedback page we receive the same, except that instead of an app version and device model we receive "web", your browser and system names (for example "Chrome on Windows") and the device you type, if any.
 
-**Votes (only when you vote).** When you vote for an item under "What's coming" we receive the item and a random id the app made for this install, so one install counts once. The id is not linked to your device, your account (there is none) or your feedback.
+**Votes (only when you vote).** When you vote for an item under "What's coming" we receive the item and a random id the app made for this install, so one install counts once. The id is not linked to your device, your account (there is none) or your feedback. On this website's "What's coming" page the random id is made by your browser and kept in its local storage (with the list of items you voted for), so one browser counts once; clearing your browser's site data removes it.
 
 **Milestone counts (off by default).** If you turn on *Help improve Melon*, the app sends the name of a milestone when you first reach it (for example "first backup"), with the app version and platform. No photos, file names, device identifiers or contact details are sent. We use these counts to see whether the app works for people.
+
+**This website.** The site has no cookies, analytics or ads. Your browser's local storage keeps only your light/dark choice and, if you vote, the random voting id. The "What's coming" and feedback pages talk directly to Google Cloud Firestore.
 
 We do not sell, rent or share this information with anyone, and we do not use it for advertising.
 
