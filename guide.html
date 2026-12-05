@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How to set up and use Melon Realm, step by step.">
+<title>User guide — Melon Realm</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="inner"><a class="brand" href="index.html"><span class="dot">🍉</span>Melon Realm</a><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="guide.html" aria-current="page">Guide</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></header>
+<main>
+<div class="doc"><nav class="card toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#quick">Quick start</a></li><li><a href="#backup">Back up to your NAS</a></li><li><a href="#add-nas">Add a NAS</a></li><li><a href="#nas">Browse and play your NAS</a></li><li><a href="#memories">Map and timeline</a></li><li><a href="#share">Share by link or QR</a></li><li><a href="#browser">Your phone in a browser</a></li><li><a href="#files">File manager</a></li><li><a href="#nas-tips">NAS setup tips</a></li><li><a href="#trouble">Troubleshooting</a></li></ol></nav><article><h1>Melon Realm user guide</h1>
+<p class="lead">From first launch to your first backup, then everything else Melon can do.</p>
+
+<h2 id="quick">Quick start</h2>
+<ol class="steps">
+<li><strong>Install Melon Realm</strong>From the <a href="https://apps.apple.com/app/id6838166989" rel="noopener">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.melonapp.fileexplorer" rel="noopener">Google Play</a> (Android testers: see <a href="index.html#beta">Join the Android beta</a>).</li>
+<li><strong>Choose what to do first</strong>Melon asks "What do you want to do first?": <b>Back up my photos</b>, <b>Connect my NAS</b>, or <b>Just browse my files</b>. You can do the others later.</li>
+<li><strong>Allow access</strong>Melon asks for access to your photos so it can back them up. On Android it also asks for <b>All files access</b> so it can work as a full file manager.</li>
+<li><strong>Set up your backup</strong>Follow <a href="#backup">Back up to your NAS</a>. It takes about a minute.</li>
+</ol>
+<div class="callout">You need a NAS or network drive on your home Wi-Fi that speaks <b>SMB</b> or <b>WebDAV</b>. Most do: Synology, QNAP, UGREEN, TrueNAS, or a USB disk shared by your router. See <a href="#nas-tips">NAS setup tips</a>.</div>
+
+<h2 id="backup">Back up your photos to your NAS</h2>
+<p>Open the <b>Backup</b> tab and tap <b>Back up to my NAS</b>. Melon walks you through five short questions, then shows everything on one page before it starts.</p>
+<figure><img src="assets/screens/02-setup.jpg" alt="The backup setup, choosing how photos are organised" width="300" height="533" loading="lazy"><figcaption>Choosing how your photos are organised, with a live preview</figcaption></figure>
+<ol class="steps">
+<li><strong>Which NAS?</strong>Pick a saved NAS, or tap <b>Add a NAS</b> to connect one (see <a href="#add-nas">Add a NAS</a>).</li>
+<li><strong>Backup folder</strong>Pick a shared folder on the NAS, then the folder inside it that will hold the backup, or make a new one. The shared folder itself can't hold the backup.</li>
+<li><strong>How should it be organised?</strong>Keep <b>A folder for each phone folder</b> (Camera, Screenshots, Downloads… stay apart) or put <b>All in one folder</b>, then choose how to split by date (Year / Month and similar). The preview shows exactly where a photo lands, for example <span class="path">Camera › 2025 › 2025-08 › IMG_0101.jpg</span>.</li>
+<li><strong>What to back up?</strong>Choose the phone folders to include, and the quality: <b>Originals</b> (lossless, byte for byte, location kept; recommended) or <b>Compatible copies</b> (HEIC and RAW re-saved as JPEG for older devices; some detail, and maybe location, is lost).</li>
+<li><strong>When should it run?</strong><b>Only at home</b> (on Wi-Fi, when your NAS answers on your home network) or <b>At home, or away on Wi-Fi</b> through your NAS's remote address. Backup never uses mobile data. You can also run it <b>only while charging</b> and <b>pause on low battery</b>.</li>
+<li><strong>Looks good?</strong>Check the summary. Tap any line to change it, then tap <b>Start backup</b>.</li>
+</ol>
+<p>The status card on the Backup tab then shows what Melon is doing and how many photos are safe. A big first backup can take a while; it carries on in the background, even after a restart, and you can pause it at any time.</p>
+<div class="callout"><b>Melon never deletes or overwrites anything on your NAS</b>, and it never uploads the same photo twice, even after a reinstall or on a new phone. If you already have photos on the NAS, Melon asks what to do about photos already backed up: back up everything to the new folder, or only new photos.</div>
+
+<h2 id="add-nas">Add a NAS</h2>
+<p>Add a NAS from the backup setup (<b>Add a NAS</b>) or any time from <b>NAS Connections</b>.</p>
+<div class="table"><table>
+<tr><th>Field</th><th>What to enter</th></tr>
+<tr><td>Connection</td><td><b>SMB</b> (Windows file sharing; most NAS have it on) or <b>WebDAV</b>. For WebDAV, <b>Fill from a NAS or tunnel preset…</b> fills in Synology, QNAP and other common setups.</td></tr>
+<tr><td>Display name</td><td>Any name you like, for example "Home NAS".</td></tr>
+<tr><td>Host or IP</td><td>The NAS's address on your network, for example <code>192.168.1.20</code> or its name.</td></tr>
+<tr><td>Port</td><td>SMB uses 445 unless you changed it. For WebDAV the preset fills it in; choose <b>Manual</b> to enter your own.</td></tr>
+<tr><td>User name and password</td><td>An account on your NAS that can read and write the folder you back up to.</td></tr>
+</table></div>
+<p>With an HTTPS WebDAV connection, Melon shows the NAS's certificate fingerprint the first time. If it changes later and you didn't change anything, another device may be posing as your NAS: don't trust it.</p>
+<p><b>Away from home:</b> for backups or browsing while you're out, add your NAS's remote address as another way to reach it, for example a VPN address (Tailscale, ZeroTier, WireGuard), Tailscale Serve, or a Cloudflare Tunnel. Melon tries them in the order you set.</p>
+
+<h2 id="nas">Browse and play your NAS</h2>
+<p>Open a <b>NAS</b> tab to browse your NAS like a folder on your phone. Photos, videos and music play straight from the NAS, nothing to download first. Melon stays connected when your phone switches between Wi-Fi and mobile data, using the remote address if you added one.</p>
+<figure><img src="assets/screens/07-explorer.jpg" alt="The file explorer" width="300" height="533" loading="lazy"><figcaption>Recent files, folders and types at a glance</figcaption></figure>
+
+<h2 id="memories">Your photos on a map and a timeline</h2>
+<p>Add a <b>Photos &amp; Videos</b> tab for a folder of photos, on your phone or on your NAS. Melon groups them into trips and albums, and lets you:</p>
+<ul>
+<li>see every trip on one <b>timeline</b> and jump to any year with the scrubber;</li>
+<li>see your photos on a <b>map</b>, placed from their GPS (place names are looked up offline on your phone);</li>
+<li>look back with <b>On this day</b>, which brings back photos from past years.</li>
+</ul>
+<div class="gallery">
+<img src="assets/screens/03-catalogue.jpg" alt="Albums in a Photos &amp; Videos tab" width="300" height="533" loading="lazy">
+<img src="assets/screens/04-timeline.jpg" alt="The timeline" width="300" height="533" loading="lazy">
+<img src="assets/screens/05-map.jpg" alt="Photos on a map" width="300" height="533" loading="lazy">
+</div>
+
+<h2 id="share">Share files by link or QR code</h2>
+<ol class="steps">
+<li><strong>Pick a file</strong>Long-press a file on your phone and choose <b>Share via link</b>.</li>
+<li><strong>Show the QR or copy the link</strong>The other person scans the QR code or opens the link in any browser on the same Wi-Fi. No app needed.</li>
+<li><strong>Stop sharing</strong>The link stops working after 30 minutes or when you tap <b>Stop sharing</b>.</li>
+</ol>
+<p>To <b>receive</b> files, long-press a folder and choose <b>Receive files here via link</b>. Anyone with the link on your Wi-Fi can send files into that folder until you stop.</p>
+
+<h2 id="browser">Your phone in any browser</h2>
+<p>Back up or download your phone's files from a computer on the same Wi-Fi, with nothing to install.</p>
+<figure><img src="assets/screens/06-web.jpg" alt="Back up to any computer, with the address and sign-in code" width="300" height="533" loading="lazy"><figcaption>The address and the sign-in code</figcaption></figure>
+<ol class="steps">
+<li><strong>Turn it on</strong>On the <b>Backup</b> tab, turn on <b>Back up to any computer</b>. Melon shows an address (like <code>https://192.168.1.23:8080</code>) and a six-digit sign-in code.</li>
+<li><strong>Open the address on your computer</strong>Type the address into a browser on the same Wi-Fi and enter the code. The browser warns about the certificate the first time, because it is your phone's own; continue to the page.</li>
+<li><strong>Let the browser in</strong>Your phone asks <b>Let this browser in?</b> Allow it only if it is you.</li>
+<li><strong>Download or back up</strong>Browse your folders and download files. To upload, rename or delete from the browser, turn on <b>Allow changes from a browser</b>.</li>
+</ol>
+<p>A notification shows while the server is running, with a <b>Stop sharing</b> button. Tap <b>New code</b> any time for a fresh sign-in code.</p>
+
+<h2 id="files">A real file manager</h2>
+<ul>
+<li><b>Copy, move, rename, zip and unzip</b> from the long-press menu; <b>Copy to…</b> and <b>Move to…</b> work between your phone and your NAS.</li>
+<li><b>Built-in viewers</b> for photos, videos, music, PDFs, text and Markdown, and a long-scroll reader for comics and webtoons.</li>
+<li><b>Tabs</b> for your phone, each NAS and each photo catalogue. Pin the ones you use most.</li>
+</ul>
+
+<h2 id="nas-tips">NAS setup tips</h2>
+<p>Melon works with any NAS that speaks SMB or WebDAV. Turn one of them on in your NAS's settings and create a user that can write to your backup folder. Menu names can differ between system versions.</p>
+<div class="table"><table>
+<tr><th>NAS</th><th>SMB</th><th>WebDAV</th></tr>
+<tr><td>Synology (DSM)</td><td>Control Panel › File Services › SMB</td><td>Install <b>WebDAV Server</b> from Package Center; then use the Synology WebDAV preset</td></tr>
+<tr><td>QNAP (QTS)</td><td>Control Panel › Network &amp; File Services › Win/Mac/NFS/WebDAV</td><td>Same page, WebDAV; then use the QNAP WebDAV preset</td></tr>
+<tr><td>UGREEN (UGOS)</td><td>File service settings, SMB</td><td>Use <b>Other WebDAV server</b> if your system offers WebDAV</td></tr>
+<tr><td>TrueNAS</td><td>Shares › Windows (SMB) Shares, and turn on the SMB service</td><td>Use <b>Other WebDAV server</b> if you run a WebDAV share</td></tr>
+<tr><td>Router USB disk</td><td>Turn on file sharing (SMB) in the router's USB settings</td><td>Rarely offered</td></tr>
+</table></div>
+<p>Tried Melon with your NAS? Share what worked in the <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">community</a>.</p>
+
+<h2 id="trouble">Troubleshooting</h2>
+<details><summary>Melon can't connect to my NAS</summary><p>Check that your phone is on the same Wi-Fi as the NAS, that SMB or WebDAV is turned on (see <a href="#nas-tips">NAS setup tips</a>), and that the address, port, user name and password are right. Try the NAS's IP address instead of its name.</p></details>
+<details><summary>The backup isn't running</summary><p>By default Melon backs up only at home, when your NAS answers on your home Wi-Fi. If you chose <b>only while charging</b>, plug in your phone; with <b>pause on low battery</b>, it resumes on its own once charged.</p></details>
+<details><summary>On iPhone, new photos take a while to back up</summary><p>iOS decides when apps may work in the background. Melon backs up in the windows iOS gives it; opening Melon now and then lets it catch up straight away.</p></details>
+<details><summary>"The shared folder itself can't hold the backup"</summary><p>Pick a folder inside the shared folder, or make a new one there with <b>Or make a new folder here</b>.</p></details>
+<details><summary>The browser can't open the address</summary><p>The computer must be on the same Wi-Fi as your phone. Type the address exactly as shown, including <code>https://</code> and the port, and check that <b>Back up to any computer</b> is still on.</p></details>
+<p>Still stuck? See <a href="support.html">Support</a>.</p>
+</article></div>
+</main>
+<footer>Published by Hami Melon (HamiMelon Studio) · <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio@gmail.com</a>
+<div class="links"><a href="guide.html">Guide</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">Community</a></div></footer>
+</body>
+</html>
