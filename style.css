@@ -174,3 +174,8 @@ footer .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; 
   box-shadow: 0 0 0 4px color-mix(in srgb, #f5b942 70%, transparent); }
 .mock .m-btn.wide { align-self: stretch; text-align: center; background: #01875f; }
 .mock .m-tap { position: absolute; right: 18px; bottom: 6px; font-size: 26px; }
+/* A real screenshot in a step card; tap opens the full picture */
+.stepcard .shot { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; text-decoration: none; margin: 6px 0 4px; }
+.stepcard .shot img { display: block; width: 100%; height: auto; }
+.stepcard .shot span { display: block; padding: 6px 10px; font-size: 12px; color: var(--muted); background: var(--surface-2); border-top: 1px solid var(--line); }
+.stepcard .shot:hover span { color: var(--accent); }
