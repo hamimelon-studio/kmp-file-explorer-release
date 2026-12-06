@@ -275,6 +275,13 @@ label.chip:has(input:checked) { border-color: var(--accent); background: var(--a
 .toc .grp { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 12px 0 4px 6px; }
 .toc a[aria-current="page"] { background: var(--accent-soft); color: var(--text); font-weight: 650; }
 .toc .sub a { font-size: 13px; padding-left: 16px; }
+.toc .node-row { display: flex; align-items: center; gap: 2px; }
+.toc .node-row a { flex: 1; }
+.toc .tgl { flex: none; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; font: inherit; }
+.toc .tgl::before { content: "▾"; }
+.toc .tgl:hover { background: var(--accent-soft); color: var(--text); }
+.toc .node.folded .tgl::before { content: "▸"; }
+.toc .node.folded > .sub { display: none; }
 .toc-list > summary { list-style: none; font-weight: 650; padding: 6px; border-radius: 8px; display: flex; justify-content: space-between; }
 .toc-list > summary::after { content: "▾"; color: var(--muted); }
 .toc-list[open] > summary::after { content: "▴"; }

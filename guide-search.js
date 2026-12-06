@@ -1,17 +1,23 @@
 // "Does Melon do it?": one search over the guide pages (each h2/h3 section, with its data-k keywords) and what's
 // coming (the live roadmap, with each item's text from coming.html). Each answer says which it is.
 (function () {
-  var PAGES = ["getting-started", "backup", "nas", "files", "photos-videos", "media-library", "viewers",
-    "sharing", "security", "settings", "plans", "tv", "troubleshooting"];
+  var PAGES = ["getting-started", "backup", "backup-computer", "nas", "files", "photos-videos", "media-library", "viewers",
+    "sharing", "security", "settings", "plans", "tablet", "tv", "troubleshooting"];
   var HELP = { troubleshooting: 1 };
-  var VERSION = "2026-12-06e";
+  var VERSION = "2026-12-06i";
   var ROADMAP = "https://firestore.googleapis.com/v1/projects/melon-explorer/databases/(default)/documents/roadmap?pageSize=100&key=AIzaSyDmzkx9IXFtjoeSF6YULSS_VLPvAnOU0xk";
   var KIND = { yes: ["✓ In Melon", "k-yes"], help: ["Help", "k-help"], coming: ["🗳 Coming · vote", "k-coming"] };
   var root = document.currentScript.src.replace(/guide-search\.js.*$/, "");
   var index = null, loading = null;
 
   function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
-  function words(q) { return norm(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean); }
+  // Filler words carry no meaning in "does Melon back up to my pc?"; dropped unless they are all there is.
+  var STOP = { a: 1, an: 1, the: 1, to: 1, of: 1, for: 1, in: 1, on: 1, at: 1, my: 1, me: 1, i: 1, it: 1, is: 1, and: 1, or: 1,
+    with: 1, from: 1, can: 1, does: 1, do: 1, how: 1, will: 1, melon: 1, realm: 1, app: 1 };
+  function words(q) {
+    var all = norm(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean), keep = all.filter(function (w) { return !STOP[w]; });
+    return keep.length ? keep : all;
+  }
   function text(n) {
     var c = n.cloneNode(true);
     c.querySelectorAll(".shot, .shots").forEach(function (e) { e.remove(); });
@@ -43,7 +49,7 @@
         var f = d.fields || {}, id = d.name.split("/").pop();
         if ((f.hidden && f.hidden.booleanValue) || !f.title) return null;
         var more = doc.querySelector('#rm-details [data-item="' + id + '"]');
-        return { kind: "coming", page: "What's coming", url: "coming.html#" + id, title: f.title.stringValue, k: "", text: more ? text(more) : "" };
+        return { kind: "coming", page: "What's coming", url: "coming.html#" + id, title: f.title.stringValue, k: more ? more.dataset.k || "" : "", text: more ? text(more) : "" };
       }).filter(Boolean);
     });
   }
@@ -62,24 +68,39 @@
   function re(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function search(q) {
     var ws = words(q); if (!ws.length) return [];
-    return index.map(function (s) {
+    var hits = index.map(function (s) {
       var h = norm(s.title), k = norm(s.k), t = norm(s.text), score = 0;
       for (var i = 0; i < ws.length; i++) {
-        var w = ws[i], hit = 0;
-        if (h.indexOf(w) >= 0) hit += new RegExp("(^|[^a-z0-9])" + re(w)).test(h) ? 12 : 8;
-        if (new RegExp("(^|\\s)" + re(w)).test(k)) hit += 7; else if (k.indexOf(w) >= 0) hit += 4;
-        var c = t.split(w).length - 1; if (c) hit += Math.min(c, 5);
+        var w = ws[i], hit = 0, start = new RegExp("(^|[^a-z0-9])" + re(w), "g");
+        // A short word ("ai", "tv", "pc") counts only at the start of a word, never inside one ("details").
+        var short = w.length <= 3;
+        if (start.test(h)) hit += 12; else if (!short && h.indexOf(w) >= 0) hit += 8;
+        if (new RegExp("(^|\\s)" + re(w)).test(k)) hit += 7; else if (!short && k.indexOf(w) >= 0) hit += 4;
+        var c = short ? (t.match(start) || []).length : t.split(w).length - 1; if (c) hit += Math.min(c, s.kind === "coming" ? 2 : 5);
         if (!hit) return null;
         score += hit;
       }
+      var strong = score >= 7 * ws.length;
       if (s.url.indexOf("#") < 0) score -= 2;
-      return { s: s, score: score };
-    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 12).map(function (r) { return r.s; });
+      if (s.kind === "coming") score -= 4; // on a tie, what Melon already does comes first; the top-three rule keeps it in view
+      return { s: s, score: score, strong: strong };
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; });
+    // What's coming answers "will Melon do it?": a roadmap item that matches by name or keyword is always in the
+    // top three, so a search for a future feature is never a miss or buried under passing mentions; a feature
+    // Melon already has keeps first place when it scores higher.
+    var coming = hits.filter(function (r) { return r.s.kind === "coming" && r.strong; }).slice(0, 3);
+    var rest = hits.filter(function (r) { return coming.indexOf(r) < 0; });
+    var head = rest.slice(0, Math.max(0, 3 - coming.length)).concat(coming).sort(function (a, b) { return b.score - a.score; });
+    return head.concat(rest.slice(head.length - coming.length)).slice(0, 12).map(function (r) { return r.s; });
   }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function mark(t, ws) {
     var out = esc(t);
-    ws.forEach(function (w) { if (w.length > 1) out = out.replace(new RegExp("(" + re(esc(w)) + ")", "ig"), "<mark>$1</mark>"); });
+    ws.forEach(function (w) {
+      if (w.length < 2) return;
+      var pat = w.length <= 3 ? "(^|[^\\p{L}\\p{N}])(" + re(esc(w)) + ")" : "()(" + re(esc(w)) + ")";
+      out = out.replace(new RegExp(pat, "igu"), "$1<mark>$2</mark>");
+    });
     return out;
   }
   function snippet(s, ws) {
@@ -139,6 +160,16 @@
   }
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".gsearch").forEach(attach);
+    var node = document.querySelector(".toc .node");
+    if (node) {
+      var tgl = node.querySelector(".tgl"), here = node.querySelector("a[aria-current]");
+      var setOpen = function (open) {
+        node.classList.toggle("folded", !open); tgl.setAttribute("aria-expanded", String(open));
+        tgl.setAttribute("aria-label", (open ? "Fold " : "Unfold ") + here.textContent);
+      };
+      tgl.addEventListener("click", function () { setOpen(node.classList.contains("folded")); });
+      here.addEventListener("click", function (e) { e.preventDefault(); setOpen(node.classList.contains("folded")); });
+    }
     var list = document.querySelector(".toc-list");
     if (list && window.matchMedia("(max-width: 860px)").matches) list.open = false;
     document.addEventListener("keydown", function (e) {
