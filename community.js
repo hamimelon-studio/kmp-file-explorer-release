@@ -62,7 +62,7 @@
       .then(function (j) {
         var items = (j.documents || []).map(function (d) {
           var f = d.fields || {};
-          return { id: d.name.split("/").pop(), title: val(f.title), note: val(f.note), details: val(f.desc) || val(f.details),
+          return { id: d.name.split("/").pop(), title: val(f.title), note: val(f.note),
             status: (val(f.status) || "planned").toLowerCase(), hasStatus: !!val(f.status), link: val(f.link), hidden: val(f.hidden) === true,
             order: Number(val(f.order)), votes: 0 };
         }).filter(function (i) { return i.title && !i.hidden; });
@@ -84,20 +84,6 @@
         if (r.status === 409) return "already";
         throw new Error(r.status);
       });
-  }
-
-  // Paragraphs split on blank lines; "- " lines become a list; "## " starts a small heading.
-  function renderDetails(text, into) {
-    text.split(/\n\s*\n/).forEach(function (block) {
-      var lines = block.split("\n").filter(function (l) { return l.trim(); });
-      if (!lines.length) return;
-      if (lines.every(function (l) { return /^\s*[-•]\s+/.test(l); })) {
-        into.appendChild(el("ul", {}, lines.map(function (l) { return el("li", { text: l.replace(/^\s*[-•]\s+/, "") }); })));
-      } else if (/^##\s+/.test(lines[0])) {
-        into.appendChild(el("h4", { text: lines[0].replace(/^##\s+/, "") }));
-        if (lines.length > 1) into.appendChild(el("p", { text: lines.slice(1).join(" ") }));
-      } else into.appendChild(el("p", { text: lines.join(" ") }));
-    });
   }
 
   var STATUS = { planned: "Planned", building: "Building now", beta: "In beta", shipped: "Shipped" };
@@ -131,9 +117,10 @@
         var t = el("div", { class: "t" }, [title, i.note ? el("p", { text: i.note }) : null,
           el("div", { class: "rm-bar", "aria-hidden": "true" }, [el("i", { style: "width:" + Math.round(100 * i.votes / most) + "%" })])]);
         var li = el("li", { class: "rm-item", id: i.id }, [el("div", { class: "rm-head" }, [t, btn])]);
-        if (i.details || i.link) {
+        var known = document.querySelector('#rm-details [data-item="' + i.id.replace(/"/g, "") + '"]');
+        if (known || i.link) {
           var detail = el("div", { class: "rm-detail", hidden: "" });
-          if (i.details) renderDetails(i.details, detail);
+          if (known) Array.prototype.forEach.call(known.children, function (n) { detail.appendChild(n.cloneNode(true)); });
           if (i.link && /^https:\/\//.test(i.link) && i.link.indexOf("coming.html") < 0)
             detail.appendChild(el("p", {}, [el("a", { href: i.link, rel: "noopener", text: "Read more →" })]));
           detail.appendChild(el("p", { class: "note" }, ["Something you'd want from this? ",
