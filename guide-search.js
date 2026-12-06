@@ -151,7 +151,13 @@
       var seen = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } });
       }, { rootMargin: "0px 0px -8% 0px" });
-      document.querySelectorAll("figure.shots, .topic-tile, .grid .tile, .videos").forEach(function (n) { n.classList.add("reveal"); seen.observe(n); });
+      var fold = window.innerHeight;
+      document.querySelectorAll("figure.shots, .topic-tile, .grid .tile, .videos").forEach(function (n) {
+        if (n.getBoundingClientRect().top < fold) return; // already on screen: never hide it
+        n.classList.add("reveal"); seen.observe(n);
+      });
+      // Never leave content hidden if the observer doesn't report (some in-app browsers, print, capture).
+      setTimeout(function () { document.querySelectorAll(".reveal").forEach(function (n) { n.classList.add("in"); }); }, 2500);
     }
   });
 })();
