@@ -62,8 +62,8 @@
       .then(function (j) {
         var items = (j.documents || []).map(function (d) {
           var f = d.fields || {};
-          return { id: d.name.split("/").pop(), title: val(f.title), note: val(f.note), details: val(f.details),
-            status: (val(f.status) || "planned").toLowerCase(), link: val(f.link), hidden: val(f.hidden) === true,
+          return { id: d.name.split("/").pop(), title: val(f.title), note: val(f.note), details: val(f.desc) || val(f.details),
+            status: (val(f.status) || "planned").toLowerCase(), hasStatus: !!val(f.status), link: val(f.link), hidden: val(f.hidden) === true,
             order: Number(val(f.order)), votes: 0 };
         }).filter(function (i) { return i.title && !i.hidden; });
         items.sort(function (a, b) {
@@ -165,7 +165,11 @@
       filters.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
       draw();
     });
-    loadRoadmap().then(function (r) { items = r; draw(); openHash(); })
+    loadRoadmap().then(function (r) {
+      items = r;
+      if (filters && items.some(function (i) { return i.hasStatus; })) filters.hidden = false;
+      draw(); openHash();
+    })
       .catch(function () {
         list.innerHTML = "";
         msg.className = "rm-msg msg err"; msg.textContent = "The list couldn't load. Check your connection and reload the page.";
