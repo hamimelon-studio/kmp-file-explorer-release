@@ -1,6 +1,6 @@
 # Privacy Policy — Melon Realm
 
-**Effective date:** 7 December 2026
+**Effective date:** 6 December 2026
 **Publisher:** Hami Melon
 **Contact:** support.hamimelon.studio@gmail.com
 
