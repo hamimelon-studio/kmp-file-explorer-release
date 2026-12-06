@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Add any NAS over SMB or WebDAV, reach it from anywhere, and browse and play it in a tab.">
+<title>Your NAS — Melon Realm</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../style.css?v=e403fa051b">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../theme.js?v=9edc9e8c88" defer></script>
+<script src="../guide-search.js?v=7f393afa9d" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner"><a class="brand" href="../index.html"><img class="logo" src="../assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="../index.html">Home</a><a href="../beta.html" class="hot">Android beta</a><a href="../guide.html" aria-current="page">Guide</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
+<div class="banner"><div class="inner"><span>🧪 Melon Realm for Android is in early access on Google Play.</span> <a href="../beta.html">Join the beta in 3 steps →</a></div></div><main>
+<div class="doc"><nav class="card toc" aria-label="Guide"><div class="gsearch" role="search"><input type="search" placeholder="Search: does Melon do it?" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gres0"><div class="gresults" id="gres0" role="listbox"></div></div><details class="toc-list" open><summary>Guide contents</summary><ol><li><a href="../guide.html">Guide home</a></li></ol><div class="grp">Start here</div><ol><li><a href="../guide/getting-started.html">Getting started</a></li><li><a href="../guide/backup.html">Back up to your NAS</a></li><li><a href="../guide/nas.html" aria-current="page">Your NAS</a><ol class="sub"><li><a href="#add-nas">Add a NAS</a></li><li><a href="#certificate">HTTPS and certificates</a></li><li><a href="#remote">Reach your NAS from anywhere</a></li><li><a href="#browse">Browse and play your NAS</a></li><li><a href="#nas-search">Search a NAS folder</a></li><li><a href="#nas-tips">NAS setup tips</a></li><li><a href="#manage">Edit or remove a NAS</a></li></ol></li></ol><div class="grp">Everyday</div><ol><li><a href="../guide/files.html">Files and folders</a></li><li><a href="../guide/photos-videos.html">Photos & Videos</a></li><li><a href="../guide/media-library.html">Media Library</a></li><li><a href="../guide/viewers.html">Viewers and editors</a></li><li><a href="../guide/sharing.html">Share and send files</a></li></ol><div class="grp">Make it yours</div><ol><li><a href="../guide/security.html">Privacy and security</a></li><li><a href="../guide/settings.html">Settings</a></li><li><a href="../guide/plans.html">Plans and your Realm</a></li></ol><div class="grp">On the big screen</div><ol><li><a href="../guide/tv.html">Android TV</a></li></ol><div class="grp">Help</div><ol><li><a href="../guide/troubleshooting.html">Help and fixes</a></li></ol><div class="grp">Talk to us</div><ol><li><a href="../coming.html">What's coming</a></li><li><a href="../feedback.html">Send feedback</a></li></ol></details></nav><article><div class="topic-head has-poster"><div><h1 data-k="nas network drive server smb webdav synology qnap ugreen truenas">Your NAS</h1>
+<p class="lead">Add any NAS over SMB or WebDAV, reach it from anywhere, and browse and play it in a tab.</p></div><img class="topic-poster" src="../assets/screens/02-setup.jpg" alt="" loading="lazy"></div>
+<h2 id="add-nas" data-k="connect add nas smb webdav host ip port password user">Add a NAS</h2>
+<p>Add a NAS from the backup setup (<b>Add a NAS</b>), from <b>+</b> › <b>NAS</b>, or any time from <b>⋮</b> › <b>NAS Connections</b>.</p>
+<div class="table"><table>
+<tr><th>Field</th><th>What to enter</th></tr>
+<tr><td>Connection</td><td><b>SMB</b> (Windows file sharing; most NAS have it on) or <b>WebDAV</b>. For WebDAV, <b>Fill from a NAS or tunnel preset…</b> fills in Synology, QNAP and other common setups.</td></tr>
+<tr><td>Display name</td><td>Any name you like, for example "Home NAS".</td></tr>
+<tr><td>Host or IP</td><td>The NAS's address on your network, for example <code>192.168.1.20</code>, or its name.</td></tr>
+<tr><td>Port</td><td>SMB uses 445 unless you changed it. For WebDAV the preset fills it in; choose <b>Manual</b> to enter your own.</td></tr>
+<tr><td>User name and password</td><td>An account on your NAS that can read (and, for backup, write) the folders you use.</td></tr>
+</table></div>
+<p>Your password is kept on your device, in the system's secure storage. It is never sent to us.</p>
+
+<h2 id="certificate" data-k="https certificate fingerprint trust security warning">HTTPS and certificates</h2>
+<p>With an HTTPS WebDAV connection, Melon shows the NAS's certificate fingerprint the first time and remembers it, so the NAS's own certificate works (as on a stock Synology). If it changes later and you didn't change anything, another device may be posing as your NAS: don't trust it.</p>
+
+<h2 id="remote" data-k="away from home outside vpn tailscale zerotier wireguard cloudflare tunnel internet remote access">Reach your NAS from anywhere</h2>
+<p>Add your NAS's remote address as another way to reach it: a VPN address (Tailscale, ZeroTier, WireGuard), Tailscale Serve or a Cloudflare Tunnel. Melon tries the addresses in the order you set, and stays connected when your phone switches between Wi-Fi and mobile data.</p>
+
+<h2 id="browse" data-k="nas tab browse play stream open files">Browse and play your NAS</h2>
+<p>Open a <b>NAS</b> tab to browse your NAS like a folder on your phone. Photos, videos and music play straight from the NAS, with nothing to download first. Everything in <a href="files.html">the file manager</a> works here too: copy and move between your phone and the NAS, zip and unzip, rename, delete.</p>
+<figure class="shots">
+
+<div class="shot d-iphone"><div class="frame"><img src="../assets/shots/nas-05.jpg" alt="Playing a video from the NAS" loading="lazy"></div><span class="cap">Playing a video from the NAS <em>iPhone</em></span></div>
+
+</figure>
+<p>Melon makes previews of photos and videos as you browse. With <b>Share previews in NAS folders</b> (Settings › Metadata) on, they're saved next to the files on the NAS, so your other devices don't make them again.</p>
+
+<h2 id="nas-search" data-k="search index nas fast find">Search a NAS folder</h2>
+<p>Searching a big NAS folder reads it over the network. To make it instant, open the folder's ⋮ menu and choose <b>Index this folder for search</b>. See <a href="files.html#search">Search</a>.</p>
+
+<h2 id="nas-tips" data-k="synology qnap ugreen truenas router usb disk enable smb webdav dsm qts">NAS setup tips</h2>
+<p>Turn on SMB or WebDAV in your NAS's settings and create a user that can write to your backup folder. Menu names can differ between system versions.</p>
+<div class="table"><table>
+<tr><th>NAS</th><th>SMB</th><th>WebDAV</th></tr>
+<tr><td>Synology (DSM)</td><td>Control Panel › File Services › SMB</td><td>Install <b>WebDAV Server</b> from Package Center; then use the Synology WebDAV preset</td></tr>
+<tr><td>QNAP (QTS)</td><td>Control Panel › Network &amp; File Services › Win/Mac/NFS/WebDAV</td><td>Same page, WebDAV; then use the QNAP WebDAV preset</td></tr>
+<tr><td>UGREEN (UGOS)</td><td>File service settings, SMB</td><td>Use <b>Other WebDAV server</b> if your system offers WebDAV</td></tr>
+<tr><td>TrueNAS</td><td>Shares › Windows (SMB) Shares, and turn on the SMB service</td><td>Use <b>Other WebDAV server</b> if you run a WebDAV share</td></tr>
+<tr><td>Router USB disk</td><td>Turn on file sharing (SMB) in the router's USB settings</td><td>Rarely offered</td></tr>
+</table></div>
+<p>Tried Melon with your NAS? Share what worked in the <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">community</a>.</p>
+
+<h2 id="manage" data-k="edit delete remove nas connection">Edit or remove a NAS</h2>
+<p>Open <b>⋮</b> › <b>NAS Connections</b> to edit an address or password, add another address, or remove a NAS. Removing a NAS never touches the files on it.</p>
+<div class="pagefoot"><p><b>Missing something, or not working as described?</b><br><span class="note">Tell us, it goes straight to the developer.</span></p><div class="links"><a class="btn ghost" href="../feedback.html?topic=Your%20NAS#form">Send feedback</a><a class="btn ghost" href="../coming.html">What's coming</a></div></div><nav class="pager" aria-label="More of the guide"><a href="backup.html"><span class="dir">← Previous</span>Back up to your NAS</a><a class="next" href="files.html"><span class="dir">Next →</span>Files and folders</a></nav></article></div>
+</main>
+<footer>Published by Hami Melon (HamiMelon Studio) · <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a>
+<div class="links"><a href="../beta.html">Android beta</a> · <a href="../guide.html">Guide</a> · <a href="../coming.html">What's coming</a> · <a href="../feedback.html">Feedback</a> · <a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">Community</a></div></footer>
+</body>
+</html>

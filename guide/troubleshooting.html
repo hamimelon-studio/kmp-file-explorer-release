@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="NAS setup per brand, and fixes for connecting, backing up, sharing and playing.">
+<title>Help and fixes — Melon Realm</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../style.css?v=e403fa051b">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../theme.js?v=9edc9e8c88" defer></script>
+<script src="../guide-search.js?v=7f393afa9d" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner"><a class="brand" href="../index.html"><img class="logo" src="../assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="../index.html">Home</a><a href="../beta.html" class="hot">Android beta</a><a href="../guide.html" aria-current="page">Guide</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
+<div class="banner"><div class="inner"><span>🧪 Melon Realm for Android is in early access on Google Play.</span> <a href="../beta.html">Join the beta in 3 steps →</a></div></div><main>
+<div class="doc"><nav class="card toc" aria-label="Guide"><div class="gsearch" role="search"><input type="search" placeholder="Search: does Melon do it?" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gres0"><div class="gresults" id="gres0" role="listbox"></div></div><details class="toc-list" open><summary>Guide contents</summary><ol><li><a href="../guide.html">Guide home</a></li></ol><div class="grp">Start here</div><ol><li><a href="../guide/getting-started.html">Getting started</a></li><li><a href="../guide/backup.html">Back up to your NAS</a></li><li><a href="../guide/nas.html">Your NAS</a></li></ol><div class="grp">Everyday</div><ol><li><a href="../guide/files.html">Files and folders</a></li><li><a href="../guide/photos-videos.html">Photos & Videos</a></li><li><a href="../guide/media-library.html">Media Library</a></li><li><a href="../guide/viewers.html">Viewers and editors</a></li><li><a href="../guide/sharing.html">Share and send files</a></li></ol><div class="grp">Make it yours</div><ol><li><a href="../guide/security.html">Privacy and security</a></li><li><a href="../guide/settings.html">Settings</a></li><li><a href="../guide/plans.html">Plans and your Realm</a></li></ol><div class="grp">On the big screen</div><ol><li><a href="../guide/tv.html">Android TV</a></li></ol><div class="grp">Help</div><ol><li><a href="../guide/troubleshooting.html" aria-current="page">Help and fixes</a><ol class="sub"><li><a href="#connect">Connecting to a NAS</a></li><li><a href="#backup">Backup</a></li><li><a href="#share">Sharing and browser access</a></li><li><a href="#play">Playing and opening</a></li><li><a href="#files">Files</a></li><li><a href="#contact">Still stuck?</a></li></ol></li></ol><div class="grp">Talk to us</div><ol><li><a href="../coming.html">What's coming</a></li><li><a href="../feedback.html">Send feedback</a></li></ol></details></nav><article><div class="topic-head"><div><h1 data-k="problems help fix errors faq troubleshooting synology qnap setup">Help and fixes</h1>
+<p class="lead">NAS setup per brand, and fixes for connecting, backing up, sharing and playing.</p></div></div>
+<h2 id="connect" data-k="cannot connect nas error timeout login failed">Connecting to a NAS</h2>
+<details open><summary>Melon can't connect to my NAS</summary><p>Check that your phone is on the same Wi-Fi as the NAS, that SMB or WebDAV is turned on (see <a href="nas.html#nas-tips">NAS setup tips</a>), and that the address, port, user name and password are right. Try the NAS's IP address instead of its name.</p></details>
+<details><summary>It works at home but not away</summary><p>Your NAS needs a remote address, such as a VPN (Tailscale, ZeroTier, WireGuard) or a tunnel. Add it to the NAS connection: see <a href="nas.html#remote">Reach your NAS from anywhere</a>.</p></details>
+<details><summary>Melon warns that the NAS's certificate changed</summary><p>If you didn't renew or change the certificate yourself, don't continue: another device may be posing as your NAS.</p></details>
+
+<h2 id="backup" data-k="backup not running stuck waiting slow">Backup</h2>
+<details><summary>The backup isn't running</summary><p>By default Melon backs up only at home, when your NAS answers on your home Wi-Fi. If you chose <b>only while charging</b>, plug in your phone; with <b>pause on low battery</b>, it resumes once charged. The status card says what it's waiting for.</p></details>
+<details><summary>On Android, backups stop when the phone is locked</summary><p>Set Melon's battery use to <b>Unrestricted</b> (Melon offers this), or turn on <b>Always back up</b>. Some phone brands also need Melon allowed under "auto-start".</p></details>
+<details><summary>On iPhone, new photos take a while to back up</summary><p>iOS decides when apps may work in the background. Opening Melon now and then, or <b>Back up now</b>, lets it catch up straight away. A Shortcuts automation can start it when you get home.</p></details>
+<details><summary>"The shared folder itself can't hold the backup"</summary><p>Pick a folder inside the shared folder, or make a new one there.</p></details>
+<details><summary>A big video keeps starting over</summary><p>With WebDAV an interrupted upload restarts that file. Use SMB for large videos; it resumes.</p></details>
+
+<h2 id="share" data-k="link not opening browser address certificate warning">Sharing and browser access</h2>
+<details><summary>The browser can't open the address</summary><p>The computer must be on the same Wi-Fi as your phone. Type the address exactly as shown, including <code>https://</code> and the port, and check that sharing is still on.</p></details>
+<details><summary>The browser warns about the certificate</summary><p>That's expected: the page is served by your own phone, with its own certificate. Continue to the page, then enter the sign-in code and allow the browser on your phone.</p></details>
+
+<h2 id="play" data-k="video wont play no sound format codec stutter">Playing and opening</h2>
+<details><summary>A video won't play or has no sound</summary><p>Try <b>Open with…</b> another player. Tell us the file type and where it is (phone or NAS) through <a href="../feedback.html?category=bug#form">feedback</a> so we can add support.</p></details>
+<details><summary>Previews are missing or take long on a NAS</summary><p>Previews are made as you browse. For a big folder, <b>Cache thumbnails</b> in a catalogue tab makes them ahead of time; check Settings › Metadata isn't paused for low disk space.</p></details>
+
+<h2 id="files" data-k="deleted by mistake restore permission">Files</h2>
+<details><summary>I deleted something by mistake</summary><p>Look in <b>⋮</b> › <b>Bin</b>: files deleted on your device stay there for 30 days.</p></details>
+<details><summary>I can't see some folders on Android</summary><p>Allow <b>All files access</b> for Melon Realm in Android's settings.</p></details>
+
+<h2 id="contact" data-k="help contact email report bug">Still stuck?</h2>
+<p><a href="../feedback.html?category=bug#form">Send us feedback</a> (from the web or in the app's Feedback &amp; News), email <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a>, or ask in the <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">community</a>. Include your phone model, the Melon version (in About) and what you were doing.</p>
+<div class="pagefoot"><p><b>Missing something, or not working as described?</b><br><span class="note">Tell us, it goes straight to the developer.</span></p><div class="links"><a class="btn ghost" href="../feedback.html?topic=Help%20and%20fixes#form">Send feedback</a><a class="btn ghost" href="../coming.html">What's coming</a></div></div><nav class="pager" aria-label="More of the guide"><a href="tv.html"><span class="dir">← Previous</span>Android TV</a><span></span></nav></article></div>
+</main>
+<footer>Published by Hami Melon (HamiMelon Studio) · <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a>
+<div class="links"><a href="../beta.html">Android beta</a> · <a href="../guide.html">Guide</a> · <a href="../coming.html">What's coming</a> · <a href="../feedback.html">Feedback</a> · <a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">Community</a></div></footer>
+</body>
+</html>

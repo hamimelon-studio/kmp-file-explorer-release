@@ -1,69 +1,64 @@
-// "Does Melon do it?": one search over every feature (features.html), the help sections (help.html)
-// and what's coming (the live roadmap, with each item's text from coming.html). Each answer says which it is.
+// "Does Melon do it?": one search over the guide pages (each h2/h3 section, with its data-k keywords) and what's
+// coming (the live roadmap, with each item's text from coming.html). Each answer says which it is.
 (function () {
-  var VERSION = "2026-12-06d";
+  var PAGES = ["getting-started", "backup", "nas", "files", "photos-videos", "media-library", "viewers",
+    "sharing", "security", "settings", "plans", "tv", "troubleshooting"];
+  var HELP = { troubleshooting: 1 };
+  var VERSION = "2026-12-06e";
   var ROADMAP = "https://firestore.googleapis.com/v1/projects/melon-explorer/databases/(default)/documents/roadmap?pageSize=100&key=AIzaSyDmzkx9IXFtjoeSF6YULSS_VLPvAnOU0xk";
-  var root = document.currentScript.src.replace(/features-search\.js.*$/, "");
   var KIND = { yes: ["✓ In Melon", "k-yes"], help: ["Help", "k-help"], coming: ["🗳 Coming · vote", "k-coming"] };
+  var root = document.currentScript.src.replace(/guide-search\.js.*$/, "");
   var index = null, loading = null;
 
   function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function words(q) { return norm(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean); }
   function text(n) {
     var c = n.cloneNode(true);
-    c.querySelectorAll("p,li,h3,summary,td,th,div,img").forEach(function (e) { e.after(" "); });
+    c.querySelectorAll(".shot, .shots").forEach(function (e) { e.remove(); });
+    c.querySelectorAll("p,li,summary,td,th,div,strong,h3,h4,br").forEach(function (e) { e.after(" "); });
     return c.textContent.replace(/\s+/g, " ").trim();
   }
-  function page(name) {
-    if (location.pathname.split("/").pop() === name) return Promise.resolve(document);
-    return fetch(root + name).then(function (r) { return r.ok ? r.text() : ""; })
-      .then(function (h) { return new DOMParser().parseFromString(h, "text/html"); })
-      .catch(function () { return new DOMParser().parseFromString("", "text/html"); });
-  }
+  function parse(h) { return new DOMParser().parseFromString(h, "text/html"); }
 
-  function fromFeatures(doc) {
-    return Array.prototype.map.call(doc.querySelectorAll("[data-feature]"), function (n) {
-      var h = n.querySelector("h3");
-      var body = n.cloneNode(true); var hh = body.querySelector("h3"); if (hh) hh.remove();
-      body.querySelectorAll(".fx-yes, .icon").forEach(function (e) { e.remove(); });
-      return { kind: "yes", url: "features.html#" + n.id, title: h ? h.textContent.trim() : n.id, k: n.dataset.k || "", text: text(body) };
-    });
-  }
-  function fromHelp(doc) {
-    var out = [], cur = null, art = doc.querySelector("article");
-    if (!art) return out;
-    Array.prototype.forEach.call(art.children, function (n) {
-      if (/^H[23]$/.test(n.tagName) && n.id) out.push(cur = { kind: "help", url: "help.html#" + n.id, title: n.textContent.replace(/#$/, "").trim(), k: "", text: "" });
-      else if (cur && !n.classList.contains("gsearch")) cur.text += " " + text(n);
-    });
-    return out.filter(function (s) { return s.text.trim(); });
-  }
-  function fromRoadmap(doc) {
-    return fetch(ROADMAP).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
-      return (j.documents || []).map(function (d) {
-        var f = d.fields || {}, id = d.name.split("/").pop();
-        if (f.hidden && f.hidden.booleanValue) return null;
-        var title = f.title && f.title.stringValue; if (!title) return null;
-        var more = doc.querySelector('#rm-details [data-item="' + id + '"]');
-        return { kind: "coming", url: "coming.html#" + id, title: title, k: "", text: more ? text(more) : "" };
-      }).filter(Boolean);
+  function fromPage(p) {
+    return fetch(root + "guide/" + p + ".html").then(function (r) { return r.ok ? r.text() : ""; }).then(function (h) {
+      var art = parse(h).querySelector("article"); if (!art) return [];
+      var h1 = art.querySelector("h1"), lead = art.querySelector(".lead"), kind = HELP[p] ? "help" : "yes";
+      var title = h1 ? h1.textContent.trim() : p, out = [], cur;
+      out.push(cur = { kind: kind, page: title, url: "guide/" + p + ".html", title: title, k: h1 ? h1.dataset.k || "" : "", text: lead ? lead.textContent : "" });
+      Array.prototype.forEach.call(art.children, function (n) {
+        if (/^H[23]$/.test(n.tagName) && n.id) out.push(cur = { kind: kind, page: title, url: "guide/" + p + ".html#" + n.id, title: n.textContent.trim(), k: n.dataset.k || "", text: "" });
+        else if (cur && !/pagefoot|pager|topic-head/.test(n.className)) cur.text += " " + text(n);
+      });
+      out.forEach(function (s) { s.text = s.text.replace(/\s+/g, " ").trim(); });
+      return out;
     }).catch(function () { return []; });
   }
-
+  function fromRoadmap() {
+    var details = fetch(root + "coming.html").then(function (r) { return r.ok ? r.text() : ""; }).then(parse).catch(function () { return parse(""); });
+    var items = fetch(ROADMAP).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    return Promise.all([details, items]).then(function (x) {
+      var doc = x[0];
+      return (x[1].documents || []).map(function (d) {
+        var f = d.fields || {}, id = d.name.split("/").pop();
+        if ((f.hidden && f.hidden.booleanValue) || !f.title) return null;
+        var more = doc.querySelector('#rm-details [data-item="' + id + '"]');
+        return { kind: "coming", page: "What's coming", url: "coming.html#" + id, title: f.title.stringValue, k: "", text: more ? text(more) : "" };
+      }).filter(Boolean);
+    });
+  }
   function load() {
     if (index) return Promise.resolve(index);
     if (loading) return loading;
-    try { var c = sessionStorage.getItem("melon-search-" + VERSION); if (c) { index = JSON.parse(c); return Promise.resolve(index); } } catch (e) {}
-    loading = Promise.all([page("features.html").then(fromFeatures), page("help.html").then(fromHelp), page("coming.html").then(fromRoadmap)])
-      .then(function (parts) {
-        index = [].concat.apply([], parts);
-        try { sessionStorage.setItem("melon-search-" + VERSION, JSON.stringify(index)); } catch (e) {}
-        return index;
-      });
+    try { var c = sessionStorage.getItem("melon-guide-" + VERSION); if (c) { index = JSON.parse(c); return Promise.resolve(index); } } catch (e) {}
+    loading = Promise.all(PAGES.map(fromPage).concat([fromRoadmap()])).then(function (all) {
+      index = [].concat.apply([], all);
+      try { sessionStorage.setItem("melon-guide-" + VERSION, JSON.stringify(index)); } catch (e) {}
+      return index;
+    });
     return loading;
   }
 
-  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function re(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function search(q) {
     var ws = words(q); if (!ws.length) return [];
@@ -72,15 +67,16 @@
       for (var i = 0; i < ws.length; i++) {
         var w = ws[i], hit = 0;
         if (h.indexOf(w) >= 0) hit += new RegExp("(^|[^a-z0-9])" + re(w)).test(h) ? 12 : 8;
-        if (new RegExp("(^|\\s)" + re(w)).test(k)) hit += 9; else if (k.indexOf(w) >= 0) hit += 5;
-        var c = t.split(w).length - 1; if (c) hit += Math.min(c, 4);
+        if (new RegExp("(^|\\s)" + re(w)).test(k)) hit += 7; else if (k.indexOf(w) >= 0) hit += 4;
+        var c = t.split(w).length - 1; if (c) hit += Math.min(c, 5);
         if (!hit) return null;
         score += hit;
       }
-      if (s.kind === "yes") score += 3;
+      if (s.url.indexOf("#") < 0) score -= 2;
       return { s: s, score: score };
-    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 10).map(function (r) { return r.s; });
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 12).map(function (r) { return r.s; });
   }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function mark(t, ws) {
     var out = esc(t);
     ws.forEach(function (w) { if (w.length > 1) out = out.replace(new RegExp("(" + re(esc(w)) + ")", "ig"), "<mark>$1</mark>"); });
@@ -104,14 +100,15 @@
         sel = res.length ? 0 : -1;
         if (res.length) {
           list.innerHTML = res.map(function (s, i) {
+            var where = s.kind === "coming" ? "" : '<span class="r-page">' + esc(s.page) + "</span>";
             return '<a role="option" id="' + list.id + "-" + i + '" href="' + root + s.url + '"' + (i === 0 ? ' aria-selected="true"' : "") + ">" +
-              '<span class="r-kind ' + KIND[s.kind][1] + '">' + KIND[s.kind][0] + '</span><span class="r-title">' + mark(s.title, ws) + "</span>" +
-              '<span class="r-snip">' + mark(snippet(s, ws), ws) + "</span></a>";
+              '<span class="r-kind ' + KIND[s.kind][1] + '">' + KIND[s.kind][0] + "</span>" + where +
+              '<span class="r-title">' + mark(s.title, ws) + '</span><span class="r-snip">' + mark(snippet(s, ws), ws) + "</span></a>";
           }).join("");
         } else {
-          var ask = encodeURIComponent("I'd like Melon to: " + q);
-          list.innerHTML = '<div class="r-none"><b>Melon doesn’t do “' + esc(q) + '” yet.</b> ' +
-            '<a href="' + root + "feedback.html?category=idea&topic=" + ask + '#form">Suggest it</a> or <a href="' + root + 'coming.html">see what’s coming</a>.</div>';
+          list.innerHTML = '<div class="r-none"><b>Melon doesn’t do “' + esc(q) + '” yet.</b> <a href="' + root +
+            "feedback.html?category=idea&topic=" + encodeURIComponent("I'd like Melon to: " + q) + '#form">Suggest it</a> or <a href="' + root +
+            'coming.html">see what’s coming</a>.</div>';
         }
         list.classList.add("open"); input.setAttribute("aria-expanded", "true");
       });
@@ -142,6 +139,8 @@
   }
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".gsearch").forEach(attach);
+    var list = document.querySelector(".toc-list");
+    if (list && window.matchMedia("(max-width: 860px)").matches) list.open = false;
     document.addEventListener("keydown", function (e) {
       if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
         var i = document.querySelector(".gsearch input"); if (i) { e.preventDefault(); i.focus(); }
