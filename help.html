@@ -4,122 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Setting up your NAS, backup questions and fixes for common problems.">
+<meta name="description" content="Help with Melon Realm.">
 <title>Help — Melon Realm</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=a6c5658b61">
+<link rel="stylesheet" href="style.css?v=e403fa051b">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="theme.js?v=9edc9e8c88" defer></script>
-<script src="features-search.js?v=145310f37e" defer></script>
 </head>
 <body>
-<header class="topbar"><div class="inner"><a class="brand" href="index.html"><img class="logo" src="assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="beta.html" class="hot">Android beta</a><a href="features.html">Features</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
+<header class="topbar"><div class="inner"><a class="brand" href="index.html"><img class="logo" src="assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="beta.html" class="hot">Android beta</a><a href="guide.html">Guide</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
 <div class="banner"><div class="inner"><span>🧪 Melon Realm for Android is in early access on Google Play.</span> <a href="beta.html">Join the beta in 3 steps →</a></div></div><main>
-<div class="doc"><nav class="card toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#nas">Set up your NAS</a></li><li><a href="#backup">Backup questions</a></li><li><a href="#trouble">Troubleshooting</a></li><li><a href="#contact">Still stuck?</a></li></ol></nav><article><h1>Help</h1>
-<p class="lead">Setting up your NAS, backup questions, and fixes for common problems. Everything else, Melon shows you as you go; to see what it can do, browse <a href="features.html">Features</a>.</p>
-<div class="gsearch" role="search"><input type="search" placeholder="Search help and features" aria-label="Search help and features" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gres0"><div class="gresults" id="gres0" role="listbox"></div></div>
-<h2 id="nas">Set up your NAS</h2>
-<h3 id="add-nas" data-k="connect add nas smb webdav host ip port password user">Add a NAS</h3>
-<p>Add a NAS from the backup setup (<b>Add a NAS</b>), from <b>+</b> › <b>NAS</b>, or any time from <b>⋮</b> › <b>NAS Connections</b>.</p>
-<div class="table"><table>
-<tr><th>Field</th><th>What to enter</th></tr>
-<tr><td>Connection</td><td><b>SMB</b> (Windows file sharing; most NAS have it on) or <b>WebDAV</b>. For WebDAV, <b>Fill from a NAS or tunnel preset…</b> fills in Synology, QNAP and other common setups.</td></tr>
-<tr><td>Display name</td><td>Any name you like, for example "Home NAS".</td></tr>
-<tr><td>Host or IP</td><td>The NAS's address on your network, for example <code>192.168.1.20</code>, or its name.</td></tr>
-<tr><td>Port</td><td>SMB uses 445 unless you changed it. For WebDAV the preset fills it in; choose <b>Manual</b> to enter your own.</td></tr>
-<tr><td>User name and password</td><td>An account on your NAS that can read (and, for backup, write) the folders you use.</td></tr>
-</table></div>
-<p>Your password is kept on your device, in the system's secure storage. It is never sent to us.</p>
-
-<h3 id="nas-tips" data-k="synology qnap ugreen truenas router usb disk enable smb webdav dsm qts">NAS setup tips</h3>
-<p>Turn on SMB or WebDAV in your NAS's settings and create a user that can write to your backup folder. Menu names can differ between system versions.</p>
-<div class="table"><table>
-<tr><th>NAS</th><th>SMB</th><th>WebDAV</th></tr>
-<tr><td>Synology (DSM)</td><td>Control Panel › File Services › SMB</td><td>Install <b>WebDAV Server</b> from Package Center; then use the Synology WebDAV preset</td></tr>
-<tr><td>QNAP (QTS)</td><td>Control Panel › Network &amp; File Services › Win/Mac/NFS/WebDAV</td><td>Same page, WebDAV; then use the QNAP WebDAV preset</td></tr>
-<tr><td>UGREEN (UGOS)</td><td>File service settings, SMB</td><td>Use <b>Other WebDAV server</b> if your system offers WebDAV</td></tr>
-<tr><td>TrueNAS</td><td>Shares › Windows (SMB) Shares, and turn on the SMB service</td><td>Use <b>Other WebDAV server</b> if you run a WebDAV share</td></tr>
-<tr><td>Router USB disk</td><td>Turn on file sharing (SMB) in the router's USB settings</td><td>Rarely offered</td></tr>
-</table></div>
-<p>Tried Melon with your NAS? Share what worked in the <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">community</a>.</p>
-
-<h3 id="remote" data-k="away from home outside vpn tailscale zerotier wireguard cloudflare tunnel internet remote access">Reach your NAS from anywhere</h3>
-<p>Add your NAS's remote address as another way to reach it: a VPN address (Tailscale, ZeroTier, WireGuard), Tailscale Serve or a Cloudflare Tunnel. Melon tries the addresses in the order you set, and stays connected when your phone switches between Wi-Fi and mobile data.</p>
-
-<h3 id="certificate" data-k="https certificate fingerprint trust security warning">HTTPS and certificates</h3>
-<p>With an HTTPS WebDAV connection, Melon shows the NAS's certificate fingerprint the first time and remembers it, so the NAS's own certificate works (as on a stock Synology). If it changes later and you didn't change anything, another device may be posing as your NAS: don't trust it.</p>
-
-<h2 id="backup">Backup questions</h2>
-<h3 id="when" data-k="wifi mobile data charging battery schedule home away remote">When backup runs</h3>
-<ul>
-<li><b>Only at home</b> (default): on Wi-Fi, when your NAS answers on your home network.</li>
-<li><b>At home, or away on Wi-Fi</b>: also through your NAS's remote address (a VPN or tunnel you added to the NAS connection).</li>
-<li><b>Never over mobile data.</b></li>
-<li><b>Only while charging</b> and <b>Pause on low battery</b> (default threshold 20%) are optional. A pause shows on the status card and ends by itself.</li>
-</ul>
-<p>Photos go before big videos within a run, so a long video doesn't hold up today's pictures.</p>
-
-<h3 id="quality" data-k="heic raw jpeg lossless original compatible location gps exif">Originals or compatible copies</h3>
-<div class="table"><table>
-<tr><th>Quality</th><th>What you get</th></tr>
-<tr><td><b>Originals</b> (recommended)</td><td>Every file copied byte for byte: full quality, location and camera details kept.</td></tr>
-<tr><td><b>Compatible copies</b></td><td>HEIC and RAW photos are re-saved as JPEG so older devices and TVs can open them. Some detail, and maybe the location, is lost. Other files are copied as they are.</td></tr>
-</table></div>
-
-<h3 id="big-videos" data-k="large video 2gb 4k resume smb webdav">Large videos</h3>
-<p>Videos of any size are streamed, so even files over 2 GB back up without filling your phone's memory. For lots of large videos, prefer <b>SMB</b>: an interrupted SMB upload resumes where it stopped, while WebDAV starts that file again.</p>
-
-<h3 id="backup-android" data-k="background unlock always back up locked doze">Android: keep backups running</h3>
-<ul>
-<li>New photos are noticed as soon as they're taken; photos taken while the phone is locked go up within about a minute of unlocking, even with Melon closed.</li>
-<li><b>Always back up</b> (optional) keeps a quiet notification so backups carry on while the phone stays locked.</li>
-<li>Melon asks you to set its battery use to <b>Unrestricted</b> while backup is on. Some phones stop background apps otherwise.</li>
-</ul>
-
-<h3 id="backup-ios" data-k="iphone ipad background shortcuts back up now ios 26">iPhone and iPad: background backups</h3>
-<ul>
-<li>iOS decides when apps may run in the background. Melon backs up in the windows iOS gives it, and checks for new photos in its scheduled windows.</li>
-<li>Opening Melon lets it catch up straight away. <b>Back up now</b> starts a run at once.</li>
-<li>Melon adds a <b>Shortcuts</b> action, so you can run a backup from an automation, for example when you arrive home.</li>
-<li>Melon reads your Camera Roll and Videos albums with their real file names.</li>
-</ul>
-
-<h3 id="backup-faq">More questions</h3>
-<details><summary>Does Melon delete photos from my phone after the backup?</summary><p>No. Your phone keeps its photos. Melon only adds copies on the NAS.</p></details>
-<details><summary>Can I back up to two NAS?</summary><p>One backup destination at a time. You can change it in Photo Backup; Melon asks what to do about photos already backed up.</p></details>
-<details><summary>Can I open the backup from a computer?</summary><p>Yes. It's a plain folder tree on your NAS, readable by any computer, TV or photo app.</p></details>
-
-<h2 id="trouble">Troubleshooting</h2>
-<h3 id="trouble-connect" data-k="cannot connect nas error timeout login failed">Connecting to a NAS</h3>
-<details open><summary>Melon can't connect to my NAS</summary><p>Check that your phone is on the same Wi-Fi as the NAS, that SMB or WebDAV is turned on (see <a href="#nas-tips">NAS setup tips</a>), and that the address, port, user name and password are right. Try the NAS's IP address instead of its name.</p></details>
-<details><summary>It works at home but not away</summary><p>Your NAS needs a remote address, such as a VPN (Tailscale, ZeroTier, WireGuard) or a tunnel. Add it to the NAS connection: see <a href="#remote">Reach your NAS from anywhere</a>.</p></details>
-<details><summary>Melon warns that the NAS's certificate changed</summary><p>If you didn't renew or change the certificate yourself, don't continue: another device may be posing as your NAS.</p></details>
-
-<h3 id="trouble-backup" data-k="backup not running stuck waiting slow">Backup</h3>
-<details><summary>The backup isn't running</summary><p>By default Melon backs up only at home, when your NAS answers on your home Wi-Fi. If you chose <b>only while charging</b>, plug in your phone; with <b>pause on low battery</b>, it resumes once charged. The status card says what it's waiting for.</p></details>
-<details><summary>On Android, backups stop when the phone is locked</summary><p>Set Melon's battery use to <b>Unrestricted</b> (Melon offers this), or turn on <b>Always back up</b>. Some phone brands also need Melon allowed under "auto-start".</p></details>
-<details><summary>On iPhone, new photos take a while to back up</summary><p>iOS decides when apps may work in the background. Opening Melon now and then, or <b>Back up now</b>, lets it catch up straight away. A Shortcuts automation can start it when you get home.</p></details>
-<details><summary>"The shared folder itself can't hold the backup"</summary><p>Pick a folder inside the shared folder, or make a new one there.</p></details>
-<details><summary>A big video keeps starting over</summary><p>With WebDAV an interrupted upload restarts that file. Use SMB for large videos; it resumes.</p></details>
-
-<h3 id="trouble-share" data-k="link not opening browser address certificate warning">Sharing and browser access</h3>
-<details><summary>The browser can't open the address</summary><p>The computer must be on the same Wi-Fi as your phone. Type the address exactly as shown, including <code>https://</code> and the port, and check that sharing is still on.</p></details>
-<details><summary>The browser warns about the certificate</summary><p>That's expected: the page is served by your own phone, with its own certificate. Continue to the page, then enter the sign-in code and allow the browser on your phone.</p></details>
-
-<h3 id="trouble-play" data-k="video wont play no sound format codec stutter">Playing and opening</h3>
-<details><summary>A video won't play or has no sound</summary><p>Try <b>Open with…</b> another player. Tell us the file type and where it is (phone or NAS) through <a href="feedback.html?category=bug#form">feedback</a> so we can add support.</p></details>
-<details><summary>Previews are missing or take long on a NAS</summary><p>Previews are made as you browse. For a big folder, <b>Cache thumbnails</b> in a catalogue tab makes them ahead of time; check Settings › Metadata isn't paused for low disk space.</p></details>
-
-<h3 id="trouble-files" data-k="deleted by mistake restore permission">Files</h3>
-<details><summary>I deleted something by mistake</summary><p>Look in <b>⋮</b> › <b>Bin</b>: files deleted on your device stay there for 30 days.</p></details>
-<details><summary>I can't see some folders on Android</summary><p>Allow <b>All files access</b> for Melon Realm in Android's settings.</p></details>
-
-<h2 id="contact" data-k="help contact email report bug">Still stuck?</h2>
-<p><a href="feedback.html?category=bug#form">Send us feedback</a> (from the web or in the app's Feedback &amp; News), email <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a>, or ask in the <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">community</a>. Include your phone model, the Melon version (in About) and what you were doing.</p>
+<div class="doc single"><article><script>(function(){var h=location.hash.slice(1),m={"add-nas":"nas.html#add-nas","nas-tips":"nas.html#nas-tips",remote:"nas.html#remote",certificate:"nas.html#certificate",nas:"nas.html",backup:"backup.html#when",when:"backup.html#when",quality:"backup.html#quality"};location.replace("guide/"+(m[h]||"troubleshooting.html"));})();</script>
+<p>Moved to <a href="guide/troubleshooting.html">Help and fixes</a>.</p>
 </article></div>
 </main>
 <footer>Published by Hami Melon (HamiMelon Studio) · <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a>
-<div class="links"><a href="beta.html">Android beta</a> · <a href="features.html">Features</a> · <a href="coming.html">What's coming</a> · <a href="feedback.html">Feedback</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">Community</a></div></footer>
+<div class="links"><a href="beta.html">Android beta</a> · <a href="guide.html">Guide</a> · <a href="coming.html">What's coming</a> · <a href="feedback.html">Feedback</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">Community</a></div></footer>
 </body>
 </html>

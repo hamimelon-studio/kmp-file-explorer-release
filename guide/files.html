@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A real file manager: copy and move between phone and NAS, zip and unzip, search, and undo deletes.">
+<title>Files and folders — Melon Realm</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../style.css?v=e403fa051b">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../theme.js?v=9edc9e8c88" defer></script>
+<script src="../guide-search.js?v=7f393afa9d" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner"><a class="brand" href="../index.html"><img class="logo" src="../assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="../index.html">Home</a><a href="../beta.html" class="hot">Android beta</a><a href="../guide.html" aria-current="page">Guide</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
+<div class="banner"><div class="inner"><span>🧪 Melon Realm for Android is in early access on Google Play.</span> <a href="../beta.html">Join the beta in 3 steps →</a></div></div><main>
+<div class="doc"><nav class="card toc" aria-label="Guide"><div class="gsearch" role="search"><input type="search" placeholder="Search: does Melon do it?" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gres0"><div class="gresults" id="gres0" role="listbox"></div></div><details class="toc-list" open><summary>Guide contents</summary><ol><li><a href="../guide.html">Guide home</a></li></ol><div class="grp">Start here</div><ol><li><a href="../guide/getting-started.html">Getting started</a></li><li><a href="../guide/backup.html">Back up to your NAS</a></li><li><a href="../guide/nas.html">Your NAS</a></li></ol><div class="grp">Everyday</div><ol><li><a href="../guide/files.html" aria-current="page">Files and folders</a><ol class="sub"><li><a href="#browse">Browse</a></li><li><a href="#actions">The file menu</a></li><li><a href="#select">Select many files</a></li><li><a href="#transfers">Transfers and background tasks</a></li><li><a href="#archives">Archives</a></li><li><a href="#search">Search</a></li><li><a href="#bin">The Bin</a></li><li><a href="#safety">Delete Guard</a></li><li><a href="#hidden">Hidden and system files</a></li><li><a href="#open-from">Open files from other apps</a></li></ol></li><li><a href="../guide/photos-videos.html">Photos & Videos</a></li><li><a href="../guide/media-library.html">Media Library</a></li><li><a href="../guide/viewers.html">Viewers and editors</a></li><li><a href="../guide/sharing.html">Share and send files</a></li></ol><div class="grp">Make it yours</div><ol><li><a href="../guide/security.html">Privacy and security</a></li><li><a href="../guide/settings.html">Settings</a></li><li><a href="../guide/plans.html">Plans and your Realm</a></li></ol><div class="grp">On the big screen</div><ol><li><a href="../guide/tv.html">Android TV</a></li></ol><div class="grp">Help</div><ol><li><a href="../guide/troubleshooting.html">Help and fixes</a></li></ol><div class="grp">Talk to us</div><ol><li><a href="../coming.html">What's coming</a></li><li><a href="../feedback.html">Send feedback</a></li></ol></details></nav><article><div class="topic-head has-poster"><div><h1 data-k="file manager explorer copy move zip unzip search bin">Files and folders</h1>
+<p class="lead">A real file manager: copy and move between phone and NAS, zip and unzip, search, and undo deletes.</p></div><img class="topic-poster" src="../assets/screens/07-explorer.jpg" alt="" loading="lazy"></div>
+<h2 id="browse" data-k="explorer browse storage internal sd card on my iphone">Browse</h2>
+<p>The <b>File Explorer</b> tab starts at your storage: your phone (<b>On My iPhone / iPad</b> on Apple devices), memory cards and USB drives on Android, and your NAS. Tap a folder to open it; the path at the top takes you back up any level.</p>
+<figure class="shots">
+<div class="shot d-iphone"><div class="frame"><img src="../assets/shots/files-01.jpg" alt="The File Explorer" loading="lazy"></div><span class="cap">The File Explorer <em>iPhone</em></span></div>
+
+</figure>
+<h3 id="view" data-k="grid list details thumbnail size shape sort group by">View, sort and group</h3>
+<p>The toolbar switches between grid and list, and opens <b>Explorer Settings</b>: <b>Sort By</b> (name, date, size, type), <b>Group By</b> (for example by date, with a <b>Group granularity</b>), <b>Thumbnail Size</b> and <b>Thumbnail Shape</b>. Folders can show a preview of the photos inside (<b>Deep folder previews</b>, Settings › Performance) and their size (<b>Folder sizes</b>, Settings › File Visibility).</p>
+<h3 id="recent" data-k="recent changes new modified mark">Recent changes</h3>
+<p>With <b>Mark recent changes</b> on (Settings › File Visibility), files added or changed lately carry a small mark, so new downloads stand out.</p>
+
+<h2 id="actions" data-k="long press menu actions context right click">The file menu</h2>
+<p>Long-press a file or folder (or right-click) for everything you can do with it:</p>
+<div class="table"><table>
+<tr><th>Action</th><th>What it does</th></tr>
+<tr><td><b>Open</b>, <b>Open with…</b></td><td>Open in Melon's own viewer, or choose another app. See <a href="viewers.html">Viewers</a>.</td></tr>
+<tr><td><b>Copy</b>, <b>Cut</b>, <b>Paste</b></td><td>Copy or move inside Melon, including between your phone and the NAS.</td></tr>
+<tr><td><b>Copy to…</b>, <b>Move to…</b></td><td>Pick the destination folder in a picker.</td></tr>
+<tr><td><b>Rename</b>, <b>Delete</b></td><td>Deleting on your device sends the item to the <a href="#bin">Bin</a>.</td></tr>
+<tr><td><b>Compress to zip</b></td><td>Make a .zip of the selected items.</td></tr>
+<tr><td><b>Extract here</b>, <b>Extract to…</b></td><td>Unpack an archive. See <a href="#archives">Archives</a>.</td></tr>
+<tr><td><b>Share via link</b>, <b>Receive files here via link</b></td><td>Send or receive files over Wi-Fi. See <a href="sharing.html">Sharing</a>.</td></tr>
+<tr><td><b>Open in New Tab</b></td><td>Open a folder in its own tab.</td></tr>
+<tr><td><b>Copy name</b>, <b>Copy full path</b></td><td>To the clipboard.</td></tr>
+<tr><td><b>Calculate folder size</b>, <b>File Info</b></td><td>Size, dates, type, location; photo details such as camera and place.</td></tr>
+</table></div>
+
+<h2 id="select" data-k="multi select many files select all batch">Select many files</h2>
+<p>Long-press a file and choose <b>Select</b>, then tap others to add them; <b>Select all</b> takes the whole folder. The menu then acts on everything selected.</p>
+
+<h2 id="transfers" data-k="progress copy move pause resume cancel transfers background tasks">Transfers and background tasks</h2>
+<p>Big copies and moves run in the background. <b>⋮</b> › <b>Transfers</b> shows each one with its progress: <b>Pause All</b>, <b>Resume All</b>, <b>Cancel</b>. <b>⋮</b> › <b>Background Tasks</b> lists other longer jobs (scans, previews, extraction) with Pause, Resume and Retry.</p>
+
+<h2 id="archives" data-k="zip unzip rar 7z extract compress password chinese gbk archive">Archives</h2>
+<ul>
+<li>Open a .zip like a folder to look inside, or extract it. Inside an archive, the path shows the folders that hold it.</li>
+<li><b>Extract here</b> is smart: an archive with one top folder doesn't get wrapped in a second one. <b>Extract each to its own folder</b> handles many archives at once.</li>
+<li>Password-protected archives ask for the password, with <b>Show password</b>.</li>
+<li>Zips made on Chinese Windows (GBK names) show their names correctly.</li>
+<li>Extract and Compress show progress and can be cancelled.</li>
+</ul>
+
+<h2 id="search" data-k="find search filename wildcard pinyin">Search</h2>
+<p>Tap the search icon in any folder to search it and everything below it, as you type. Tips:</p>
+<ul>
+<li>Several words find names that contain all of them, in any order.</li>
+<li><code>*</code> stands for any run of characters and <code>?</code> for one: <code>IMG_20??*</code>.</li>
+<li>Chinese names can be found by Pinyin.</li>
+<li>On a NAS, <b>Index this folder for search</b> (folder menu) makes searches instant.</li>
+</ul>
+
+<h2 id="bin" data-k="recycle bin trash restore undelete deleted 30 days">The Bin</h2>
+<p>Files and folders you delete on your device wait in <b>⋮</b> › <b>Bin</b> for 30 days. Tap <b>Restore</b> to put one back where it was, or <b>Delete now</b> to remove it at once. <b>Purge expired</b> clears what's past 30 days.</p>
+<div class="callout">Deleting on a NAS removes the file from the NAS directly; your NAS's own recycle bin, if it has one turned on, may still keep a copy.</div>
+
+<h2 id="safety" data-k="delete guard protect folders system allow delete">Delete Guard</h2>
+<p>Settings › Data Safety:</p>
+<ul>
+<li><b>Allow delete file</b>: turn off to hide Delete entirely, for example on a child's tablet.</li>
+<li><b>Delete Guard</b>: <b>Guard system folders</b> and <b>Guard important folders</b> (pick your own) ask you to confirm before anything in them is deleted.</li>
+</ul>
+
+<h2 id="hidden" data-k="hidden files dot files system files show">Hidden and system files</h2>
+<p>Settings › File Visibility: <b>Show OS system/hidden files</b> shows files whose names start with a dot; <b>Show Melon system files</b> shows Melon's own folders, such as preview caches.</p>
+
+<h2 id="open-from" data-k="open from other apps share to melon save shared files">Open files from other apps</h2>
+<p>Share a file from another app to Melon Realm, or use "Open in" / "Open with". Melon opens it in its viewer, or offers <b>Save shared file</b> to put it in a folder you choose.</p>
+
+<div class="pagefoot"><p><b>Missing something, or not working as described?</b><br><span class="note">Tell us, it goes straight to the developer.</span></p><div class="links"><a class="btn ghost" href="../feedback.html?topic=Files%20and%20folders#form">Send feedback</a><a class="btn ghost" href="../coming.html">What's coming</a></div></div><nav class="pager" aria-label="More of the guide"><a href="nas.html"><span class="dir">← Previous</span>Your NAS</a><a class="next" href="photos-videos.html"><span class="dir">Next →</span>Photos & Videos</a></nav></article></div>
+</main>
+<footer>Published by Hami Melon (HamiMelon Studio) · <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a>
+<div class="links"><a href="../beta.html">Android beta</a> · <a href="../guide.html">Guide</a> · <a href="../coming.html">What's coming</a> · <a href="../feedback.html">Feedback</a> · <a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">Community</a></div></footer>
+</body>
+</html>

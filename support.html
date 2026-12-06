@@ -8,15 +8,15 @@
 <title>Support — Melon Realm</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=a6c5658b61">
+<link rel="stylesheet" href="style.css?v=e403fa051b">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="theme.js?v=9edc9e8c88" defer></script>
 </head>
 <body>
-<header class="topbar"><div class="inner"><a class="brand" href="index.html"><img class="logo" src="assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="beta.html" class="hot">Android beta</a><a href="features.html">Features</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
+<header class="topbar"><div class="inner"><a class="brand" href="index.html"><img class="logo" src="assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="beta.html" class="hot">Android beta</a><a href="guide.html">Guide</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
 <div class="banner"><div class="inner"><span>🧪 Melon Realm for Android is in early access on Google Play.</span> <a href="beta.html">Join the beta in 3 steps →</a></div></div><main>
 <div class="doc"><nav class="card toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#shape">Vote and send feedback</a></li><li><a href="#contact">Contact us</a></li><li><a href="#faq-backup">Backup</a></li><li><a href="#faq-nas">NAS and connections</a></li><li><a href="#faq-share">Sharing and browser access</a></li><li><a href="#faq-privacy">Privacy and plans</a></li><li><a href="#bug">Reporting a bug</a></li><li><a href="#delete">Delete your data</a></li></ol></nav><article><h1>Melon Realm support</h1>
-<p class="lead">Answers to common questions, and how to reach us. Setting up a NAS or fixing a problem? See <a href="help.html">Help</a>. Wondering if Melon can do something? Search <a href="features.html">Features</a>.</p>
+<p class="lead">Answers to common questions, and how to reach us. How things work, in screenshots: the <a href="guide.html">guide</a>. Stuck? <a href="guide/troubleshooting.html">Help and fixes</a>.</p>
 <h2 id="shape">Vote and send feedback</h2>
 <p>Two things you can also do from the app (⋮ › Feedback &amp; News). On a computer it's easier to write a long message.</p>
 <div class="grid">
@@ -30,7 +30,7 @@
 <div class="card tile"><div class="icon">📱</div><h3>In the app</h3><p>⋮ › Feedback &amp; News, or <a href="feedback.html">on the web</a>. Leave an email if you want a reply.</p></div>
 <a class="card tile" href="https://github.com/hamimelon-studio/community/discussions" rel="noopener"><div class="icon">💬</div><h3>Community</h3><p>Bug reports, ideas and NAS compatibility notes, in public.</p></a>
 </div>
-<p>When you write, please include your phone model, the Melon version (in About: tap your plan name, e.g. "Realm Citizen", in the ⋮ menu) and what you were doing when the problem happened. Setup and fixes are in <a href="help.html">Help</a>.</p>
+<p>When you write, please include your phone model, the Melon version (in About: tap your plan name, e.g. "Realm Citizen", in the ⋮ menu) and what you were doing when the problem happened. Step-by-step help is in the <a href="guide.html">guide</a>.</p>
 
 <h2 id="faq-backup">Backup</h2>
 <details open><summary>When does Melon back up?</summary><p>By default only at home on Wi-Fi, when your NAS answers on your home network. It never uses mobile data. You can also choose to back up on any Wi-Fi through your NAS's remote address, only while charging, or to pause on low battery.</p></details>
@@ -40,9 +40,9 @@
 <details><summary>On iPhone, why do backups sometimes wait?</summary><p>iOS decides when apps may run in the background. Melon backs up in the windows iOS gives it; opening the app lets it catch up straight away.</p></details>
 
 <h2 id="faq-nas">NAS and connections</h2>
-<details><summary>Which NAS works with Melon?</summary><p>Any NAS or network drive that speaks SMB or WebDAV, for example Synology, QNAP, UGREEN, TrueNAS, or a USB disk shared by your router. See <a href="help.html#nas-tips">NAS setup tips</a>.</p></details>
+<details><summary>Which NAS works with Melon?</summary><p>Any NAS or network drive that speaks SMB or WebDAV, for example Synology, QNAP, UGREEN, TrueNAS, or a USB disk shared by your router. See <a href="guide/nas.html#nas-tips">NAS setup tips</a>.</p></details>
 <details><summary>Melon can't connect to my NAS</summary><p>Check that your phone is on the same Wi-Fi, that SMB or WebDAV is turned on in the NAS, and that the address, port, user name and password are right. Try the NAS's IP address instead of its name.</p></details>
-<details><summary>Can I reach my NAS when I'm away from home?</summary><p>Yes, if your NAS can be reached from outside, for example through a VPN such as Tailscale, ZeroTier or WireGuard, or a tunnel. Add that address to the NAS connection. See <a href="help.html#remote">Add a NAS</a>.</p></details>
+<details><summary>Can I reach my NAS when I'm away from home?</summary><p>Yes, if your NAS can be reached from outside, for example through a VPN such as Tailscale, ZeroTier or WireGuard, or a tunnel. Add that address to the NAS connection. See <a href="guide/nas.html#remote">Add a NAS</a>.</p></details>
 
 <h2 id="faq-share">Sharing and browser access</h2>
 <details><summary>Who can open a file I share by link?</summary><p>Anyone on the same Wi-Fi who has the link. It stops working after 30 minutes or when you tap Stop sharing. Share only with people you trust.</p></details>
@@ -68,6 +68,6 @@
 </article></div>
 </main>
 <footer>Published by Hami Melon (HamiMelon Studio) · <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a>
-<div class="links"><a href="beta.html">Android beta</a> · <a href="features.html">Features</a> · <a href="coming.html">What's coming</a> · <a href="feedback.html">Feedback</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">Community</a></div></footer>
+<div class="links"><a href="beta.html">Android beta</a> · <a href="guide.html">Guide</a> · <a href="coming.html">What's coming</a> · <a href="feedback.html">Feedback</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://github.com/hamimelon-studio/community/discussions" rel="noopener">Community</a></div></footer>
 </body>
 </html>
