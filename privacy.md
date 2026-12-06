@@ -1,8 +1,8 @@
 # Privacy Policy — Melon Realm
 
-**Effective date:** 6 December 2026
+**Effective date:** 7 December 2026
 **Publisher:** Hami Melon
-**Contact:** bhw8412@gmail.com
+**Contact:** support.hamimelon.studio@gmail.com
 
 Melon Realm ("Melon"; listed as "Melon Realm: NAS Photo Backup") is a photo backup app and file manager for Android and iOS. This policy explains what information the app handles and where it goes.
 
@@ -31,7 +31,7 @@ Melon Realm ("Melon"; listed as "Melon Realm: NAS Photo Backup") is a photo back
 
 **Milestone counts (off by default).** If you turn on *Help improve Melon*, the app sends the name of a milestone when you first reach it (for example "first backup"), with the app version and platform. No photos, file names, device identifiers or contact details are sent. We use these counts to see whether the app works for people.
 
-**This website.** The site has no cookies, analytics or ads. Your browser's local storage keeps only your light/dark choice and, if you vote, the random voting id. The "What's coming" and feedback pages talk directly to Google Cloud Firestore.
+**This website.** The site itself sets no cookies and has no analytics or ads. The home and Android beta pages show videos embedded from YouTube in its privacy-enhanced mode (youtube-nocookie.com): your browser loads the player from YouTube when the page shows it, and YouTube's privacy policy applies to it and to playing the video. Your browser's local storage keeps only your light/dark choice and, if you vote, the random voting id. The "What's coming" and feedback pages talk directly to Google Cloud Firestore.
 
 We do not sell, rent or share this information with anyone, and we do not use it for advertising.
 
@@ -67,7 +67,7 @@ Some features connect from your device to another service. These happen only whe
 
 Information on your device is deleted when you uninstall Melon. Files on your NAS stay there; Melon never deletes or overwrites them.
 
-Feedback, votes and milestone counts are kept only as long as needed to answer and improve the app. To have your feedback deleted, email bhw8412@gmail.com with the approximate date you sent it (and the contact details you entered, if any) and we will delete it. Votes and milestone counts carry nothing that identifies you.
+Feedback, votes and milestone counts are kept only as long as needed to answer and improve the app. To have your feedback deleted, email support.hamimelon.studio@gmail.com with the approximate date you sent it (and the contact details you entered, if any) and we will delete it. Votes and milestone counts carry nothing that identifies you.
 
 ## Security
 
@@ -83,4 +83,4 @@ If this policy changes, the new version will be posted at this address with a ne
 
 ## Contact
 
-Questions or requests: **bhw8412@gmail.com**
+Questions or requests: **support.hamimelon.studio@gmail.com**

@@ -2,7 +2,7 @@
 
 **Effective date:** 21 November 2026
 **Publisher:** Hami Melon
-**Contact:** bhw8412@gmail.com
+**Contact:** support.hamimelon.studio@gmail.com
 
 These terms apply when you use Melon Realm ("Melon", "the app") on Android or iOS. By installing or using the app you agree to them. If you got the app from the App Store, Apple's [Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) also applies; where the two differ for an App Store copy, Apple's agreement wins.
 
@@ -57,4 +57,4 @@ These terms are governed by the law of New South Wales, Australia. If you live e
 
 ## Contact
 
-Questions about these terms: **bhw8412@gmail.com**
+Questions about these terms: **support.hamimelon.studio@gmail.com**
