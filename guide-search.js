@@ -4,7 +4,7 @@
   var PAGES = ["getting-started", "backup", "backup-computer", "nas", "files", "photos-videos", "media-library", "viewers",
     "sharing", "security", "settings", "plans", "tablet", "tv", "troubleshooting"];
   var HELP = { troubleshooting: 1 };
-  var VERSION = "2026-12-06i";
+  var VERSION = "2026-12-06j";
   var ROADMAP = "https://firestore.googleapis.com/v1/projects/melon-explorer/databases/(default)/documents/roadmap?pageSize=100&key=AIzaSyDmzkx9IXFtjoeSF6YULSS_VLPvAnOU0xk";
   var KIND = { yes: ["✓ In Melon", "k-yes"], help: ["Help", "k-help"], coming: ["🗳 Coming · vote", "k-coming"] };
   var root = document.currentScript.src.replace(/guide-search\.js.*$/, "");

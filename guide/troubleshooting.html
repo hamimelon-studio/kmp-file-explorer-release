@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../style.css?v=27d19dd199">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="../theme.js?v=9edc9e8c88" defer></script>
-<script src="../guide-search.js?v=a5855139d3" defer></script>
+<script src="../guide-search.js?v=033f700808" defer></script>
 </head>
 <body>
 <header class="topbar"><div class="inner"><a class="brand" href="../index.html"><img class="logo" src="../assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="../index.html">Home</a><a href="../beta.html" class="hot">Android beta</a><a href="../guide.html" aria-current="page">Guide</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
@@ -31,8 +31,9 @@
 <details><summary>A big video keeps starting over</summary><p>With WebDAV an interrupted upload restarts that file. Use SMB for large videos; it resumes.</p></details>
 
 <h2 id="share" data-k="link not opening browser address certificate warning">Sharing and browser access</h2>
-<details><summary>The browser can't open the address</summary><p>The computer must be on the same Wi-Fi as your phone. Type the address exactly as shown, with the port (for example <code>192.168.1.23:8080</code>; it starts with <code>http://</code>, not https), and check that <b>Back up to any computer</b> is still on: it switches off when you leave home or after 10 minutes unused.</p></details>
-<details><summary>The browser says &ldquo;Not secure&rdquo;</summary><p>That's expected for now: the page comes straight from your phone over your own Wi-Fi without encryption. Use it only on a network you trust; the code and your <b>Allow</b> on the phone still decide who gets in.</p></details>
+<details><summary>The browser can't open the address</summary><p>The computer must be on the same Wi-Fi as your phone. Type the address exactly as shown, with <code>https://</code> (Android) or <code>http://</code> (iPhone and iPad) and the port, and check that <b>Back up to any computer</b> is still on: it switches off when you leave home or after 10 minutes unused.</p></details>
+<details><summary>The browser warns about the certificate (Android)</summary><p>That's expected: the page is served by your own phone, with its own certificate. Continue to the page, then enter the sign-in code and allow the browser on your phone.</p></details>
+<details><summary>The browser says &ldquo;Not secure&rdquo; (iPhone and iPad)</summary><p>Expected for now: on iPhone and iPad the page comes from your phone without encryption. Use it only on a network you trust; the code and your <b>Allow</b> on the phone still decide who gets in.</p></details>
 
 <h2 id="play" data-k="video wont play no sound format codec stutter">Playing and opening</h2>
 <details><summary>A video won't play or has no sound</summary><p>Try <b>Open with…</b> another player. Tell us the file type and where it is (phone or NAS) through <a href="../feedback.html?category=bug#form">feedback</a> so we can add support.</p></details>
