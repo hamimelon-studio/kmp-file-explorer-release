@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../style.css?v=27d19dd199">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="../theme.js?v=9edc9e8c88" defer></script>
-<script src="../guide-search.js?v=a5855139d3" defer></script>
+<script src="../guide-search.js?v=033f700808" defer></script>
 </head>
 <body>
 <header class="topbar"><div class="inner"><a class="brand" href="../index.html"><img class="logo" src="../assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="../index.html">Home</a><a href="../beta.html" class="hot">Android beta</a><a href="../guide.html" aria-current="page">Guide</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
@@ -29,8 +29,8 @@
 <h2 id="setup" data-k="setup turn on start web server address code qr sign in">Turn it on</h2>
 <ol class="steps">
 <li><strong>Switch it on</strong>Open <b>Photo Backup</b> (in the ⋮ menu) and turn on <b>Back up to any computer</b>. The first time, Melon asks <b>Turn on the web server?</b>; on a Wi-Fi it hasn't seen before it asks whether to <b>Trust this network</b> or <b>Start anyway for 15 min</b>.</li>
-<li><strong>Note the address and code</strong>The card shows an address like <code>192.168.1.23:8080</code> and a six-digit code. <b>Show QR</b> gives a code to scan instead of typing.</li>
-<li><strong>Open it on your computer</strong>Type the address into any browser on the same Wi-Fi (Chrome, Edge, Safari, Firefox) and enter the code.</li>
+<li><strong>Note the address and code</strong>The card shows the address and a six-digit code. On Android it starts with <code>https://</code> (like <code>https://192.168.1.23:8080</code>); on iPhone and iPad with <code>http://</code>. <b>Show QR</b> gives a code to scan instead of typing.</li>
+<li><strong>Open it on your computer</strong>Type the address into any browser on the same Wi-Fi (Chrome, Edge, Safari, Firefox) and enter the code. From an Android phone the browser warns about the certificate the first time, because it is your phone's own; continue to the page.</li>
 <li><strong>Let the browser in</strong>Your phone asks <b>Let this browser in?</b> Tap <b>Allow</b> only if it is you. Next time the same browser only needs the code.</li>
 </ol>
 <figure class="shots">
@@ -48,7 +48,7 @@
 <ul>
 <li><b>Home only</b>: it runs on Wi-Fi you trust and switches off when you leave, or after 10 minutes unused.</li>
 <li>A browser needs the code <i>and</i> your <b>Allow</b> on the phone; the page is read-only until you turn on <b>Allow changes</b>.</li>
-<li>The connection isn't encrypted yet, so use it only on your own network.</li>
+<li>From Android the page is encrypted (HTTPS). From iPhone and iPad it isn't yet, so use it only on your own network.</li>
 <li><b>Sign out</b> on the page forgets that browser's session; turning the card off stops the page at once.</li>
 </ul>
 
