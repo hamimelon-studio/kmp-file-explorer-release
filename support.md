@@ -1,6 +1,6 @@
 # Melon Realm — Support
 
-**Email:** bhw8412@gmail.com
+**Email:** support.hamimelon.studio@gmail.com
 **In the app:** Settings → Feedback (you can include your contact details if you want a reply)
 **On the web:** [send feedback](https://hamimelon-studio.github.io/kmp-file-explorer-release/feedback.html) · [vote on what's coming](https://hamimelon-studio.github.io/kmp-file-explorer-release/coming.html) · [user guide, with search](https://hamimelon-studio.github.io/kmp-file-explorer-release/guide.html)
 
@@ -22,4 +22,4 @@ No. Photos go straight from your phone to your own NAS. See the [privacy policy]
 
 ## Delete your data
 
-Melon has no account. The only information we can hold is feedback you sent us. To have it deleted, email bhw8412@gmail.com with the approximate date you sent it.
+Melon has no account. The only information we can hold is feedback you sent us. To have it deleted, email support.hamimelon.studio@gmail.com with the approximate date you sent it.
