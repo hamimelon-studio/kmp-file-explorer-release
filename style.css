@@ -322,3 +322,34 @@ figure.shots { display: flex; gap: 22px; align-items: flex-end; justify-content:
 }
 .platforms { display: inline-flex; gap: 4px; vertical-align: middle; margin-left: 6px; }
 .platforms span { font-size: 11px; font-weight: 650; padding: 1px 7px; border-radius: 999px; background: var(--code-bg); color: var(--muted); }
+
+/* Brand layer: the posters' typeface and their four mesh backgrounds (drawn in CSS: no image to download) */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/PlusJakartaSans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+h1, h2, h3, .brand, .btn, .lead, .stepcard .num { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+h1 { font-weight: 800; letter-spacing: -.02em; }
+h2, h3 { font-weight: 750; letter-spacing: -.01em; }
+.mesh { --glow: #05828d; --edge: #047f8b; --line: rgba(255, 255, 255, .06); color: #fff;
+  background:
+    repeating-linear-gradient(45deg, var(--line) 0 1.6px, transparent 1.6px 28px),
+    repeating-linear-gradient(-45deg, var(--line) 0 1.6px, transparent 1.6px 28px),
+    radial-gradient(ellipse 85% 95% at 50% 0%, var(--glow), var(--edge) 75%); }
+.mesh-orange { --glow: #ce4828; --edge: #b83c1f; --line: rgba(255, 220, 200, .09); }
+.mesh-gold { --glow: #dca23a; --edge: #8e5001; --line: rgba(255, 245, 220, .12); }
+.mesh-navy { --glow: #1d3a6b; --edge: #050911; --line: rgba(160, 190, 255, .07); }
+.mesh a { color: #ffe08a; }
+.mesh .lead, .mesh p { color: rgba(255, 255, 255, .86); }
+.mesh h1 { color: #fff; }
+.topic-head.mesh { border-radius: 18px; padding: 22px 26px; margin: 18px 0 8px; box-shadow: 0 12px 34px rgba(0, 0, 0, .12); }
+.topic-head.mesh h1 { margin-top: 4px; }
+.topic-head.mesh .topic-poster { margin: 0; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
+.hero.card.mesh { border: 0; box-shadow: 0 18px 50px rgba(4, 80, 88, .25); }
+.hero.mesh .btn { background: #fff; color: #05616b; }
+.hero.mesh .btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .7); }
+.hero.mesh .note { color: rgba(255, 255, 255, .8); }
+.hero.mesh .shot { filter: drop-shadow(0 16px 30px rgba(0, 0, 0, .3)); }
+.tile, .topic-tile { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.tile:hover, .topic-tile:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, .1); }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .tile:hover, .topic-tile:hover { transform: none; } }
+@media (max-width: 860px) { .topic-head.mesh { padding: 16px 16px; } }
