@@ -74,14 +74,28 @@
       });
   }
 
+  // Same shape as the app's votes (FR-3): platform and app version "web", and a created_at the
+  // server sets to the request time, which a plain create can't carry, hence :commit.
   function vote(itemId) {
     var installId = voterId();
-    var body = { fields: { itemId: { stringValue: itemId }, installId: { stringValue: installId } } };
-    return fetch(BASE + "/votes?documentId=" + encodeURIComponent(itemId + "__" + installId) + "&key=" + KEY,
-      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    var write = {
+      update: {
+        name: BASE.slice(BASE.indexOf("projects/")) + "/votes/" + itemId + "__" + installId,
+        fields: { itemId: { stringValue: itemId }, installId: { stringValue: installId },
+          platform: { stringValue: "web" }, app_version: { stringValue: "web" } }
+      },
+      currentDocument: { exists: false },
+      updateTransforms: [{ fieldPath: "created_at", setToServerValue: "REQUEST_TIME" }]
+    };
+    return fetch(BASE + ":commit?key=" + KEY,
+      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ writes: [write] }) })
       .then(function (r) {
         if (r.ok) return "counted";
         if (r.status === 409) return "already";
+        if (r.status === 400) return r.text().then(function (t) {
+          if (t.indexOf("FAILED_PRECONDITION") >= 0) return "already";
+          throw new Error(r.status);
+        });
         throw new Error(r.status);
       });
   }
