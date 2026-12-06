@@ -199,10 +199,8 @@
           if (!r.ok) throw new Error(r.status);
           form.hidden = true; status.className = "fb-status"; status.textContent = "";
           done.hidden = false;
-          var review = done.querySelector(".review");
-          if (rating >= 4) review.classList.add("happy");
-          var primary = rating >= 4;
-          done.querySelectorAll(".review .btn").forEach(function (b) { b.classList.toggle("ghost", !primary); });
+          // Only someone who just rated 4 or 5 stars is pointed at the store reviews.
+          done.querySelector(".review").hidden = rating < 4;
           done.focus();
         })
         .catch(function () {
