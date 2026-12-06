@@ -319,13 +319,23 @@ figure.shots { display: flex; gap: 22px; align-items: flex-end; justify-content:
 .shot.d-computer .frame::before { content: "● ● ●"; position: absolute; top: 3px; left: 10px; font-size: 9px; letter-spacing: 2px; color: #9a9a9e; }
 .shot .cap { font-size: 13px; color: var(--muted); max-width: 260px; line-height: 1.35; }
 .shot .cap em { display: block; font-style: normal; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-top: 2px; }
+/* Tablet, TV and computer shots: one per row at the column's full width, so their text can be read */
+.shot.wide { flex: 1 1 100%; }
+.shot.wide.d-tv .frame, .shot.wide.d-computer .frame { width: min(100%, 860px); }
+.shot.d-ipad.wide .frame { width: min(100%, 760px); }
+.shot .frame { display: block; cursor: zoom-in; }
+.shot.wide .frame.cut { border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: 0; position: relative; }
+.shot.wide .frame.cut img { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.shot.wide .frame.cut::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: 0; height: 64px;
+  background: linear-gradient(to bottom, transparent, var(--surface)); pointer-events: none; }
+.shot.wide .cap { max-width: 520px; }
 @media (max-width: 860px) {
   .topic-head.has-poster { grid-template-columns: minmax(0, 1fr) 120px; gap: 14px; }
   figure.shots { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 4px 2px 12px; scroll-snap-type: x mandatory; }
   .shot { flex: none; scroll-snap-align: center; }
   .shot.d-iphone .frame, .shot.d-android .frame { width: 190px; }
-  .shot.d-ipad .frame { width: 280px; }
-  .shot.d-tv .frame, .shot.d-computer .frame { width: 320px; }
+  .shot.wide { flex: none; width: 100%; }
+  .shot.wide .frame, .shot.d-ipad.wide .frame { width: 100%; }
 }
 .platforms { display: inline-flex; gap: 4px; vertical-align: middle; margin-left: 6px; }
 .platforms span { font-size: 11px; font-weight: 650; padding: 1px 7px; border-radius: 999px; background: var(--code-bg); color: var(--muted); }
