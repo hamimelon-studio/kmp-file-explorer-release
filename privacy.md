@@ -1,6 +1,6 @@
 # Privacy Policy — Melon Realm
 
-**Effective date:** 6 December 2026
+**Effective date:** 9 December 2026
 **Publisher:** Hami Melon
 **Contact:** support.hamimelon.studio@gmail.com
 
@@ -49,6 +49,7 @@ Some features connect from your device to another service. These happen only whe
 | Film and TV details (you add your own free TMDB key) | The Movie Database (TMDB) | The titles and years read from your video file and folder names, with your key |
 | AI features you set up with your own API key | The AI provider you chose (for example OpenAI, Anthropic or Google) | The text or content you send to it, under your own account with that provider |
 | Playing a YouTube video embedded in a Markdown document you open | YouTube | What any web page embedding YouTube sends |
+| Get images from web page (you give the link) | The website you named, and the sites its images are stored on | A normal web request for the page and its images, with the page as referrer. Melon identifies itself as Melon Realm; it asks again as a web browser only if a site refuses that, or if you choose "Load as a browser would", which opens the page in a built-in browser that runs the page's own scripts. Nothing is sent to us. |
 | Rating Melon, buying or restoring a plan, or opening a store link | Google Play or the App Store | What the store receives when you use it |
 
 ## Permissions
