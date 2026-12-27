@@ -1,7 +1,7 @@
 # Privacy Policy — Melon Realm
 
 **Effective date:** 13 December 2026
-**Publisher:** Hami Melon
+**Publisher:** HamiMelon Studio
 **Contact:** support.hamimelon.studio@gmail.com
 
 Melon Realm ("Melon"; listed as "Melon Realm: NAS Photo Backup") is a photo backup app and file manager for Android and iOS. This policy explains what information the app handles and where it goes.

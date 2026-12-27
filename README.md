@@ -2,7 +2,7 @@
 
 # Melon Realm: NAS Photo Backup
 
-**Every photo and video, backed up straight to your own NAS.** No cloud, no account, no storage plan. Plus your NAS in your pocket, your photos on a map and a timeline, sharing by link or QR, and a real file manager. Android and iOS, published by Hami Melon.
+**Every photo and video, backed up straight to your own NAS.** No cloud, no account, no storage plan. Plus your NAS in your pocket, your photos on a map and a timeline, sharing by link or QR, and a real file manager. Android and iOS, published by HamiMelon Studio.
 
 [![Download on the App Store](https://img.shields.io/badge/App_Store-Download-0D96F6?logo=apple&logoColor=white&style=for-the-badge)](https://apps.apple.com/app/id6838166989)
 [![Get it on Google Play](https://img.shields.io/badge/Google_Play-Get_it-34A853?logo=googleplay&logoColor=white&style=for-the-badge)](https://play.google.com/store/apps/details?id=com.melonapp.fileexplorer)
@@ -59,4 +59,4 @@ The store listings currently link to the Markdown versions, which stay at the to
 - Email: [support.hamimelon.studio@gmail.com](mailto:support.hamimelon.studio@gmail.com)
 - [YouTube](https://www.youtube.com/@hamimelonstudio) · [Instagram](https://www.instagram.com/hamimelon.studio/) · [TikTok](https://www.tiktok.com/@mikethesimmer_fly)
 
-© 2026 Hami Melon
+© 2026 HamiMelon Studio
