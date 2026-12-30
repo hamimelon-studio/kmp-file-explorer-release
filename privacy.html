@@ -16,14 +16,14 @@
 <header class="topbar"><div class="inner"><a class="brand" href="index.html"><img class="logo" src="assets/icon-64.png" alt="" width="32" height="32">Melon Realm</a><div class="tools"><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="beta.html" class="hot">Android beta</a><a href="guide.html">Guide</a><a href="support.html">Support</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a></nav><button class="theme-toggle" type="button">Theme</button></div></div></header>
 <div class="banner"><div class="inner"><span>🧪 Melon Realm for Android is in early access on Google Play.</span> <a href="beta.html">Join the beta in 3 steps →</a></div></div><main>
 <div class="doc"><nav class="card toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#in-short">In short</a></li><li><a href="#information-that-stays-on-your-device-or-your-own-network">Information that stays on your device or your own network</a></li><li><a href="#information-we-receive">Information we receive</a></li><li><a href="#purchases">Purchases</a></li><li><a href="#services-your-device-contacts-directly">Services your device contacts directly</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#keeping-and-deleting-your-information">Keeping and deleting your information</a></li><li><a href="#security">Security</a></li><li><a href="#children">Children</a></li><li><a href="#changes">Changes</a></li><li><a href="#contact">Contact</a></li></ol></nav><article><h1 id="privacy-policy-melon-realm">Privacy Policy — Melon Realm</h1>
-<p><strong>Effective date:</strong> 13 December 2026<br />
+<p><strong>Effective date:</strong> 30 December 2026<br />
 <strong>Publisher:</strong> HamiMelon Studio<br />
 <strong>Contact:</strong> <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a></p>
 <p>Melon Realm ("Melon"; listed as "Melon Realm: NAS Photo Backup") is a photo backup app and file manager for Android and iOS. This policy explains what information the app handles and where it goes.</p>
 <h2 id="in-short">In short</h2>
 <ul>
-<li><strong>Your photos, videos and files never come to us.</strong> Melon backs them up straight to the NAS (network storage) you choose, or moves them between your own devices on your own network.</li>
-<li><strong>No account, no ads, no tracking.</strong> Melon has no sign-in, shows no ads, and contains no advertising or analytics SDK.</li>
+<li><strong>Your photos, videos and files never come to us.</strong> Melon backs them up straight to the NAS (network storage) you choose, moves them between your own devices on your own network, or, only if you sign in to a cloud drive, between your device and that drive.</li>
+<li><strong>No account, no ads, no tracking.</strong> Melon has no account of its own (signing in to GitHub or a cloud drive is with that service, from your device), shows no ads, and contains no advertising or analytics SDK.</li>
 <li><strong>We only receive something when you choose to send it:</strong> the feedback you write, a vote on a "What's coming" item, or an anonymous "milestone" count if you turn on <em>Help improve Melon</em> (off by default).</li>
 </ul>
 <h2 id="information-that-stays-on-your-device-or-your-own-network">Information that stays on your device or your own network</h2>
@@ -37,7 +37,7 @@
 <tbody>
 <tr>
 <td>Photos, videos and other files</td>
-<td>Only to the NAS, computer or browser <strong>you</strong> choose, over your own network. Never to us.</td>
+<td>Only to the NAS, computer or browser <strong>you</strong> choose, over your own network, or to a cloud drive or git server <strong>you</strong> sign in to (see "Services your device contacts directly"). Never to us.</td>
 </tr>
 <tr>
 <td>NAS addresses, user names and passwords</td>
@@ -58,6 +58,10 @@
 <tr>
 <td>Files you share with "Share via link"</td>
 <td>Served from your phone on your local network only, until you stop sharing or after 30 minutes.</td>
+</tr>
+<tr>
+<td>Photos for a note on your computer</td>
+<td>When a computer paired with your phone asks for a photo ("Take photo with your phone") or shows your newest photos and screenshots in a note's picture tray, they go from your phone to that computer over your own network only. Never to us.</td>
 </tr>
 </tbody>
 </table></div>
@@ -91,11 +95,6 @@
 <td>The titles and years read from your video file and folder names, with your key</td>
 </tr>
 <tr>
-<td>AI features you set up with your own API key</td>
-<td>The AI provider you chose (for example OpenAI, Anthropic or Google)</td>
-<td>The text or content you send to it, under your own account with that provider</td>
-</tr>
-<tr>
 <td>Playing a YouTube video embedded in a Markdown document you open</td>
 <td>YouTube</td>
 <td>What any web page embedding YouTube sends</td>
@@ -104,6 +103,31 @@
 <td>Get images from web page (you give the link)</td>
 <td>The website you named, and the sites its images are stored on</td>
 <td>A normal web request for the page and its images, with the page as referrer. Melon identifies itself as Melon Realm; it asks again as a web browser only if a site refuses that, or if you choose "Load as a browser would", which opens the page in a built-in browser that runs the page's own scripts. Nothing is sent to us.</td>
+</tr>
+<tr>
+<td>OneDrive or Dropbox (you sign in)</td>
+<td>Microsoft OneDrive or Dropbox</td>
+<td>You sign in on the service's own page, so Melon never sees your password. The service receives requests for the folders and files you open, and the files, changes and deletions you make there. The access token it gives Melon is kept sealed on your device. Nothing is sent to us.</td>
+</tr>
+<tr>
+<td>MEGA (you sign in)</td>
+<td>MEGA</td>
+<td>You type your email, password and, if you use one, your two-factor code in Melon. The password stays on your device: Melon makes a sign-in key from it and sends only that key, your email and the code, and only to MEGA. The password is not stored; the session is kept sealed on your device. After that MEGA receives requests for the folders and files you open, and the files, changes and deletions you make there. Nothing is sent to us.</td>
+</tr>
+<tr>
+<td>Search the web for words, or Google with a picture (you choose it in a menu)</td>
+<td>The search engine you chose (Google, Bing or DuckDuckGo); for a picture, Google</td>
+<td>The words you search for, or a copy of that picture, handed to your browser or to Google's app. Pictures behind a passcode are not sent this way on a phone. Nothing is sent to us.</td>
+</tr>
+<tr>
+<td>AI features of versions before 1.1, set up with your own API key</td>
+<td>The AI provider you chose (for example OpenAI, Anthropic or Google)</td>
+<td>The text or content you send to it, under your own account with that provider</td>
+</tr>
+<tr>
+<td>Git repos (you open a GitHub repo, sign in to GitHub, or add your own Gitea or Forgejo server)</td>
+<td>GitHub, or the git server you add</td>
+<td>Requests for the repos, folders and files you open, and the changes and invitations you make there; when you are signed in, your access token with them. The token is kept sealed on your device and never sent to us. Files from a repo are only displayed, never run.</td>
 </tr>
 <tr>
 <td>Rating Melon, buying or restoring a plan, or opening a store link</td>
@@ -139,11 +163,11 @@
 </tr>
 <tr>
 <td>Camera</td>
-<td>To scan pairing QR codes.</td>
+<td>To scan pairing QR codes, and to take a photo when your paired computer asks for one for a note (only when you tap "Take photo").</td>
 </tr>
 <tr>
 <td>Notifications</td>
-<td>To show backup and transfer progress.</td>
+<td>To show backup and transfer progress, and when your paired computer asks for a photo while Melon is in the background.</td>
 </tr>
 <tr>
 <td>Run in the background / after restart</td>
@@ -152,10 +176,10 @@
 </tbody>
 </table></div>
 <h2 id="keeping-and-deleting-your-information">Keeping and deleting your information</h2>
-<p>Information on your device is deleted when you uninstall Melon. Files on your NAS stay there; Melon never deletes or overwrites them.</p>
+<p>Information on your device is deleted when you uninstall Melon. Files on your NAS or in a cloud drive stay there. The backup never deletes or overwrites them; in the file manager you can. Signing out of a cloud drive deletes its access token from your device.</p>
 <p>Feedback, votes and milestone counts are kept only as long as needed to answer and improve the app. To have your feedback deleted, email <a href="mailto:support.hamimelon.studio@gmail.com">support.hamimelon.studio<wbr>@gmail.com</a> with the approximate date you sent it (and the contact details you entered, if any) and we will delete it. Votes and milestone counts carry nothing that identifies you.</p>
 <h2 id="security">Security</h2>
-<p>Feedback and milestone counts are sent over encrypted HTTPS. Connections between your own devices are encrypted with TLS.</p>
+<p>Feedback, votes and milestone counts are sent over encrypted HTTPS, and so is everything between Melon and OneDrive, Dropbox, MEGA or GitHub. Connections between your own devices are encrypted with TLS. Connections to your NAS or your own git server use the way that server offers, which may not be encrypted inside your home network.</p>
 <h2 id="children">Children</h2>
 <p>Melon is not directed at children under 13 and does not knowingly collect information from them.</p>
 <h2 id="changes">Changes</h2>

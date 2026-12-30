@@ -1,6 +1,6 @@
 # Terms of Use — Melon Realm
 
-**Effective date:** 21 November 2026
+**Effective date:** 30 December 2026
 **Publisher:** HamiMelon Studio
 **Contact:** support.hamimelon.studio@gmail.com
 
@@ -16,7 +16,7 @@ Melon has no account. Your photos, videos and files stay on your devices and on 
 
 You are responsible for the devices, NAS and networks you connect Melon to, and for having the right to the files you copy, back up or share with it.
 
-Melon only adds files to your NAS; it never deletes or overwrites what is there. On your phone it deletes or moves files only when you ask it to. Keep more than one copy of anything you cannot afford to lose: no backup tool, Melon included, can promise that nothing will ever go wrong.
+The backup only adds files to your NAS; it never deletes or overwrites what is there. In the file manager you can delete, move and rename files, on your phone, your NAS and in a cloud drive; Melon does so only when you ask it to. Keep more than one copy of anything you cannot afford to lose: no backup tool, Melon included, can promise that nothing will ever go wrong.
 
 "Share via link" makes the files you pick downloadable by anyone on the same network who has the link, until you stop sharing or after 30 minutes. Share only with people you trust.
 
@@ -39,7 +39,7 @@ Melon is free to use. Backup to your own NAS is free on every plan.
 
 ## 4. Other services
 
-Some features connect from your device to services we don't run, such as OpenStreetMap, The Movie Database (TMDB) with your own key, an AI provider with your own key, or YouTube. Those services' own terms apply when you use them, and we are not responsible for them.
+Some features connect from your device to services we don't run, such as OpenStreetMap, The Movie Database (TMDB) with your own key, a cloud drive or git server you sign in to, or YouTube. Those services' own terms apply when you use them, and we are not responsible for them.
 
 ## 5. Changes and updates
 
